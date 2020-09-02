@@ -14,7 +14,7 @@ staging:
   environment: Production
   script:
     - npm install
-    - npm run build
+    - CI=false npm run build
     - cd build/
     - ls
     - lftp -c "set ftp:ssl-allow no; open -u $FTP_USERNAME,$FTP_PASSWORD $FTP_HOST; mirror -Rnv ./ ./staging --ignore-time --parallel=10"
