@@ -36,7 +36,7 @@ class Jobs extends React.Component {
   }
 
   fetchJobs = () => {
-    fetch("http://localhost:3001/jobs")
+    fetch(`http://localhost:3001/jobs`)
       .then(res => res.json())
       .then(fetched => this.setState({ jobs: fetched }))
       .catch(err => {

@@ -38,7 +38,7 @@ class Jobs extends React.Component {
   }
 
   fetchConvoys = () => {
-    fetch("http://localhost:3001/events")
+    fetch(`http://localhost:3001/events`)
       .then(res => res.json())
       .then(fetched => this.setState({ convoys: fetched }))
       .catch(err => {
