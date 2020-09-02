@@ -17,7 +17,7 @@ staging:
     - CI=false npm run build
     - cd build/
     - find ./ -type f -exec sed -i -e 's+http://localhost:3001+$STAGING_API_URL+g' {} \;
-    - lftp -c "set ftp:ssl-allow no; open -u $FTP_USERNAME,$FTP_PASSWORD $FTP_HOST; mirror -Rnv ./ ./staging --ignore-time --parallel=10"
+    - lftp -c "set ftp:ssl-allow no; open -u $FTP_USERNAME,$FTP_PASSWORD $FTP_HOST; glob -a rm -r ./staging/*; mirror -Rv ./ ./staging --ignore-time --parallel=10"
   only:
     - master
 
@@ -30,6 +30,6 @@ production:
     - npm run build
     - cd build/
     - find ./ -type f -exec sed -i -e 's+http://localhost:3001+$PRODUCTION_API_URL+g' {} \;
-    - lftp -c "set ftp:ssl-allow no; open -u $FTP_USERNAME,$FTP_PASSWORD $FTP_HOST; mirror -Rnv ./ ./production --ignore-time --parallel=10"
+    - lftp -c "set ftp:ssl-allow no; open -u $FTP_USERNAME,$FTP_PASSWORD $FTP_HOST; glob -a rm -r ./production/*; mirror -Rv ./ ./production --ignore-time --parallel=10"
   only:
     - production
