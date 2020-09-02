@@ -1,0 +1,89 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+
+import {
+  Page,
+  Table,
+  Button
+} from 'tabler-react';
+import Wrapper from '../components/Wrapper';
+import ConfirmButton from '../components/ConfirmButton';
+
+class Jobs extends React.Component {
+  constructor() {
+    super();
+    this.state = {
+      jobs: [],
+      loading: true,
+      error: null
+    }
+  }
+
+  onJobRemove = async (id) => {
+    try {
+      const res = await fetch(`http://localhost:3001/jobs/${id}`, {
+        method: 'DELETE'
+      });
+      if (res.status !== 200) {
+        this.setState({ error: `Error ${res.status}: ${res.statusText}` });
+      } else {
+        this.fetchJobs();
+      }
+    } catch (err) {
+      console.error(err);
+      this.setState({ error: err.toString() });
+    }
+  }
+
+  fetchJobs = () => {
+    fetch("http://localhost:3001/jobs")
+      .then(res => res.json())
+      .then(fetched => this.setState({ jobs: fetched }))
+      .catch(err => {
+        console.error(err);
+        this.setState({ error: err.toString() });
+      });
+  }
+
+  componentDidMount() {
+    this.fetchJobs();
+  }
+
+  render() {
+    return (
+      <Wrapper>
+        <Page.Content title="Jobs List">
+          <Table
+            highlightRowOnHover
+          >
+            <Table.Header>
+              <tr>
+                <Table.ColHeader>Driver</Table.ColHeader>
+                <Table.ColHeader>Distance</Table.ColHeader>
+                <Table.ColHeader>Income</Table.ColHeader>
+                <Table.ColHeader>Action</Table.ColHeader>
+              </tr>
+            </Table.Header>
+            <Table.Body>
+              {
+                this.state.jobs.map(job => {
+                  return <Table.Row key={job._id}>
+                    <Table.Col>{job.driverID}</Table.Col>
+                    <Table.Col>{job.distance}</Table.Col>
+                    <Table.Col>{job.income}</Table.Col>
+                    <Table.Col>
+                      <Link to={`/jobs/${job._id}`}><Button color="primary" size="sm">View</Button></Link>
+                      <ConfirmButton color="danger" size="sm" icon="trash-2" className="ml-1" action={() => this.onJobRemove(job._id)} />
+                    </Table.Col>
+                  </Table.Row>
+                })
+              }
+            </Table.Body>
+          </Table>
+        </Page.Content>
+      </Wrapper>
+    )
+  };
+}
+
+export default Jobs;
