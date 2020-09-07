@@ -24,7 +24,8 @@ class Jobs extends React.Component {
   onConvoyRemove = async (id) => {
     try {
       const res = await fetch(`http://localhost:3001/events/${id}`, {
-        method: 'DELETE'
+        method: 'DELETE',
+        credentials: 'include'
       });
       if (res.status !== 200) {
         this.setState({ error: `Error ${res.status}: ${res.statusText}` });
@@ -38,7 +39,7 @@ class Jobs extends React.Component {
   }
 
   fetchConvoys = () => {
-    fetch(`http://localhost:3001/events`)
+    fetch(`http://localhost:3001/events`, { credentials: 'include' })
       .then(res => res.json())
       .then(fetched => this.setState({ convoys: fetched }))
       .catch(err => {

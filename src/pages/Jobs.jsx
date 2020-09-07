@@ -22,7 +22,8 @@ class Jobs extends React.Component {
   onJobRemove = async (id) => {
     try {
       const res = await fetch(`http://localhost:3001/jobs/${id}`, {
-        method: 'DELETE'
+        method: 'DELETE',
+        credentials: 'include'
       });
       if (res.status !== 200) {
         this.setState({ error: `Error ${res.status}: ${res.statusText}` });
@@ -36,7 +37,7 @@ class Jobs extends React.Component {
   }
 
   fetchJobs = () => {
-    fetch(`http://localhost:3001/jobs`)
+    fetch(`http://localhost:3001/jobs`, { credentials: 'include' })
       .then(res => res.json())
       .then(fetched => this.setState({ jobs: fetched }))
       .catch(err => {

@@ -26,7 +26,7 @@ class Job extends React.Component {
     const { match: { params } } = this.props;
 
     try {
-      const res = await fetch(`http://localhost:3001/events/${params.id}`);
+      const res = await fetch(`http://localhost:3001/events/${params.id}`, { credentials: 'include' });
       if (res.status !== 200) {
         this.setState({ error: res.status });
       } else {
