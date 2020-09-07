@@ -1,5 +1,6 @@
 import React from 'react';
 import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
+import Login from './pages/Login';
 import Home from './pages/Home';
 import Jobs from './pages/Jobs';
 import Job from './pages/Job';
@@ -14,6 +15,7 @@ const App = () => {
   return (
     <Router>
       <Switch>
+        <Route path="/login" component={Login} />
         <Route exact path="/" component={Home} />
         <Route exact path="/jobs" component={Jobs} />
         <Route path="/jobs/:id" component={Job} />
@@ -29,5 +31,25 @@ const App = () => {
     </Router>
   );
 }
+
+/* function PrivateRoute({ children, ...rest }) {
+  return (
+    <Route
+      {...rest}
+      render={({ location }) =>
+        fakeAuth.isAuthenticated ? (
+          children
+        ) : (
+          <Redirect
+            to={{
+              pathname: "/login",
+              state: { from: location }
+            }}
+          />
+        )
+      }
+    />
+  );
+} */
 
 export default App;
