@@ -13,14 +13,11 @@ class UserUtils {
     if (document.cookie.includes('access_token')) {
       try {
         jwt_decode(cookies.getItem('access_token'));
-        console.log('a');
         return true;
       } catch (err) {
-        console.log('b');
         return false;
       }
     } else {
-      console.log('c');
       return false;
     }
   }
@@ -41,10 +38,8 @@ class UserUtils {
     // ! requiredPerms means perm OR perm, not perm AND perm
     try {
       const user = await this.getUser();
-      console.log(user);
       return requiredPerms.includes(user.permLevel);
     } catch (err) {
-      console.error(err);
       return false;
     }
   }
