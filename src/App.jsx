@@ -19,35 +19,35 @@ const App = () => {
       <Switch>
         <Route path="/login" component={Login} />
 
-        <PrivateRoute requiredPerms={["admin"]} exact path="/">
+        <PrivateRoute requiredPerms={["driver", "eventM", "HR", "admin"]} exact path="/">
           <Home />
         </PrivateRoute>
 
-        <PrivateRoute requiredPerms={["user"]} exact path="/jobs">
+        <PrivateRoute requiredPerms={["driver", "eventM", "HR", "admin"]} exact path="/jobs">
           <Jobs />
         </PrivateRoute>
 
-        <PrivateRoute path="/jobs/:id">
+        <PrivateRoute requiredPerms={["driver", "eventM", "HR", "admin"]} path="/jobs/:id">
           <Job />
         </PrivateRoute>
 
-        <PrivateRoute exact path="/events">
+        <PrivateRoute requiredPerms={["driver", "eventM", "HR", "admin"]} exact path="/events">
           <Events />
         </PrivateRoute>
 
-        <PrivateRoute path="/events/:id">
+        <PrivateRoute requiredPerms={["driver", "eventM", "HR", "admin"]} path="/events/:id">
           <Event />
         </PrivateRoute>
 
-        <PrivateRoute exact path="/admin">
+        <PrivateRoute requiredPerms={["admin"]} exact path="/admin">
           <Admin />
         </PrivateRoute>
 
-        <PrivateRoute exact path="/admin/users">
+        <PrivateRoute requiredPerms={["HR", "admin"]} exact path="/admin/users">
           <AdminUsers />
         </PrivateRoute>
 
-        <PrivateRoute exact path="/admin/events">
+        <PrivateRoute requiredPerms={["eventM", "admin"]} exact path="/admin/events">
           <AdminEvents />
         </PrivateRoute>
 
