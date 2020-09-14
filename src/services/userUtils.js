@@ -34,7 +34,6 @@ class UserUtils {
   }
 
   async checkPerm(requiredPerms) {
-    console.log(requiredPerms);
     // ! requiredPerms means perm OR perm, not perm AND perm
     try {
       const user = await this.getUser();
