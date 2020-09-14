@@ -75,7 +75,7 @@ class PrivateRoute extends React.Component {
     this.setState({ isLoggedIn, hasPerm, checked: true });
   }
 
-  componentDidUpdate(prevProps, prevState) {
+  componentDidUpdate(prevProps) {
     if (this.props.requiredPerms !== prevProps.requiredPerms) {
       this.checkAuth();
     }
@@ -90,9 +90,9 @@ class PrivateRoute extends React.Component {
     return (
       <Route
         {...rest}
-        render={({ location }) =>
+        render={({ match, location, history }) =>
           this.state.checked === true ? this.state.isLoggedIn ?
-            this.state.hasPerm ? (children) : (
+            this.state.hasPerm ? (React.cloneElement(children, { match, location, history })) : (
               <ErrorPage err={403} />
             ) : (
               <Redirect
