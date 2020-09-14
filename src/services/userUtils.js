@@ -26,9 +26,11 @@ class UserUtils {
     await fetch('http://localhost:3001/auth/refresh-token', { credentials: 'include' });
   }
 
-  async getUser() {
+  getUser() {
     if (!document.cookie.includes('access_token')) {
-      await this.refreshToken();
+      (async () => {
+        await this.refreshToken();
+      })();
     }
     return jwt_decode(cookies.getItem('access_token'));
   }
@@ -36,7 +38,7 @@ class UserUtils {
   async checkPerm(requiredPerms) {
     // ! requiredPerms means perm OR perm, not perm AND perm
     try {
-      const user = await this.getUser();
+      const user = this.getUser();
       return requiredPerms.includes(user.permLevel);
     } catch (err) {
       return false;
