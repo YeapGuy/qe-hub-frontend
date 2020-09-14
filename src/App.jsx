@@ -69,10 +69,20 @@ class PrivateRoute extends React.Component {
     }
   }
 
-  async componentDidMount() {
+  checkAuth = async () => {
     const isLoggedIn = await userUtils.isLoggedIn();
     const hasPerm = await userUtils.checkPerm(this.props.requiredPerms);
     this.setState({ isLoggedIn, hasPerm, checked: true });
+  }
+
+  componentDidUpdate(prevProps, prevState) {
+    if (this.props.requiredPerms !== prevProps.requiredPerms) {
+      this.checkAuth();
+    }
+  }
+
+  componentDidMount() {
+    this.checkAuth();
   }
 
   render() {
