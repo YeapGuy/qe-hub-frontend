@@ -40,7 +40,7 @@ class Job extends React.Component {
 
 
   render() {
-    if (this.state.error && typeof this.state.error === "number") {
+    if (this.state.error) {
       return <ErrorPage err={this.state.error}/>
     } else {
       return (
