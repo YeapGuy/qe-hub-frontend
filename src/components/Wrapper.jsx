@@ -2,6 +2,8 @@ import React from 'react';
 import { NavLink, withRouter } from "react-router-dom";
 import { Site } from "tabler-react";
 
+import userUtils from '../services/userUtils';
+
 const navBarItems = [
   {
     value: "Home",
@@ -55,7 +57,7 @@ class Wrapper extends React.Component {
               "profile",
               { icon: "settings", value: "Settings", to: "/settings" },
               "divider",
-              "logout",
+              { icon: "log-out", value: "Log out", onClick: () => userUtils.logout()},
             ],
           },
           notificationsTray: {
