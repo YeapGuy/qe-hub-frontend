@@ -4,6 +4,7 @@ import { Site } from "tabler-react";
 
 import userUtils from '../services/userUtils';
 
+const user = userUtils.getUser();
 const navBarItems = [
   {
     value: "Home",
@@ -26,7 +27,10 @@ const navBarItems = [
     LinkComponent: withRouter(NavLink),
     useExact: true,
   },
-  {
+]
+
+if (user.permLevel === "admin") {
+  navBarItems.push({
     value: "Admin",
     icon: "settings",
     subItems: [
@@ -34,11 +38,26 @@ const navBarItems = [
       { value: "Driver Management", icon: "users", to: "/admin/users", LinkComponent: withRouter(NavLink) },
       { value: "Event Management", icon: "calendar", to: "/admin/events", LinkComponent: withRouter(NavLink) }
     ]
-  },
-];
+  })
+} else if (user.permLevel === "HR") {
+  navBarItems.push({
+    value: "Admin",
+    icon: "settings",
+    subItems: [
+      { value: "Driver Management", icon: "users", to: "/admin/users", LinkComponent: withRouter(NavLink) }
+    ]
+  })
+} else if (user.permLevel === "eventM") {
+  navBarItems.push({
+    value: "Admin",
+    icon: "settings",
+    subItems: [
+      { value: "Event Management", icon: "calendar", to: "/admin/events", LinkComponent: withRouter(NavLink) }
+    ]
+  })
+}
 
 const Wrapper = (props) => {
-  const user = userUtils.getUser();
   const history = useHistory();
   return (
     <Site.Wrapper
@@ -47,7 +66,7 @@ const Wrapper = (props) => {
         alt: "Quality Express Logo",
         href: "/",
         accountDropdown: {
-          avatarURL: "/avatar.png",
+          avatarURL: user.avatarURL,
           name: user.username,
           description: user.role,
           options: [
