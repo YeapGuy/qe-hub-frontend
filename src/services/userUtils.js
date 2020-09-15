@@ -1,9 +1,10 @@
 import cookies from "cookie-reader";
 import jwt_decode from "jwt-decode";
+import sync_fetch from "sync-fetch";
 
 class UserUtils {
-  async logout() {
-    await fetch('http://localhost:3001/auth/logout', { credentials: 'include' });
+  logout() {
+    sync_fetch('http://localhost:3001/auth/logout', { credentials: 'include' });
   }
 
   isLoggedIn() {
@@ -24,15 +25,13 @@ class UserUtils {
     }
   }
 
-  async refreshToken() {
-    await fetch('http://localhost:3001/auth/refresh-token', { credentials: 'include' });
+  refreshToken() {
+    sync_fetch('http://localhost:3001/auth/refresh-token', { credentials: 'include' });
   }
 
   getUser() {
     if (!document.cookie.includes('access_token')) {
-      (async () => {
-        await this.refreshToken();
-      })();
+      this.refreshToken();
     }
     try {
       console.log(jwt_decode(cookies.getItem('access_token')))
