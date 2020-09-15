@@ -59,53 +59,25 @@ const App = () => {
   );
 }
 
-class PrivateRoute extends React.Component {
-  constructor(props) {
-    super();
-    this.state = {
-      checked: false,
-      isLoggedIn: null,
-      hasPerm: null
-    }
-  }
-
-  checkAuth = async () => {
-    const isLoggedIn = userUtils.isLoggedIn();
-    const hasPerm = userUtils.checkPerm(this.props.requiredPerms);
-    this.setState({ isLoggedIn, hasPerm, checked: true });
-  }
-
-  componentDidUpdate(prevProps) {
-    if (this.props.requiredPerms !== prevProps.requiredPerms) {
-      this.checkAuth();
-    }
-  }
-
-  componentDidMount() {
-    this.checkAuth();
-  }
-
-  render() {
-    const { children, ...rest } = this.props;
-    return (
-      <Route
-        {...rest}
-        render={({ match, location, history }) =>
-          userUtils.isLoggedIn() ?
-            userUtils.checkPerm(this.props.requiredPerms) ? (React.cloneElement(children, { match, location, history })) : (
-              <ErrorPage err={403} />
-            ) : (
-              <Redirect
-                to={{
-                  pathname: "/login",
-                  state: { from: location }
-                }}
-              />
-            )
-        }
-      />
-    );
-  }
+const PrivateRoute = ({ children, requiredPerms, ...rest }) => {
+  return (
+    <Route
+      {...rest}
+      render={({ match, location, history }) =>
+        userUtils.isLoggedIn() ?
+          userUtils.checkPerm(requiredPerms) ? (React.cloneElement(children, { match, location, history })) : (
+            <ErrorPage err={403} />
+          ) : (
+            <Redirect
+              to={{
+                pathname: "/login",
+                state: { from: location }
+              }}
+            />
+          )
+      }
+    />
+  );
 }
 
 export default App;
