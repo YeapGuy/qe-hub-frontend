@@ -6,9 +6,11 @@ class UserUtils {
     await fetch('http://localhost:3001/auth/logout', { credentials: 'include' });
   }
 
-  async isLoggedIn() {
+  isLoggedIn() {
     if (!document.cookie.includes('access_token')) {
-      await this.refreshToken();
+      (async () => {
+        await this.refreshToken();
+      })();
     }
     if (document.cookie.includes('access_token')) {
       try {
@@ -32,10 +34,15 @@ class UserUtils {
         await this.refreshToken();
       })();
     }
-    return jwt_decode(cookies.getItem('access_token'));
+    try {
+      console.log(jwt_decode(cookies.getItem('access_token')))
+      return jwt_decode(cookies.getItem('access_token'));    
+    } catch (err) {
+      return false;
+    }
   }
 
-  async checkPerm(requiredPerms) {
+  checkPerm(requiredPerms) {
     // ! requiredPerms means perm OR perm, not perm AND perm
     try {
       const user = this.getUser();

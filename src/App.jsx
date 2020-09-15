@@ -61,7 +61,7 @@ const App = () => {
 
 class PrivateRoute extends React.Component {
   constructor(props) {
-    super(props);
+    super();
     this.state = {
       checked: false,
       isLoggedIn: null,
@@ -70,8 +70,8 @@ class PrivateRoute extends React.Component {
   }
 
   checkAuth = async () => {
-    const isLoggedIn = await userUtils.isLoggedIn();
-    const hasPerm = await userUtils.checkPerm(this.props.requiredPerms);
+    const isLoggedIn = userUtils.isLoggedIn();
+    const hasPerm = userUtils.checkPerm(this.props.requiredPerms);
     this.setState({ isLoggedIn, hasPerm, checked: true });
   }
 
@@ -91,8 +91,8 @@ class PrivateRoute extends React.Component {
       <Route
         {...rest}
         render={({ match, location, history }) =>
-          this.state.checked === true ? this.state.isLoggedIn ?
-            this.state.hasPerm ? (React.cloneElement(children, { match, location, history })) : (
+          userUtils.isLoggedIn() ?
+            userUtils.checkPerm(this.props.requiredPerms) ? (React.cloneElement(children, { match, location, history })) : (
               <ErrorPage err={403} />
             ) : (
               <Redirect
@@ -101,7 +101,7 @@ class PrivateRoute extends React.Component {
                   state: { from: location }
                 }}
               />
-            ) : (<></>)
+            )
         }
       />
     );
