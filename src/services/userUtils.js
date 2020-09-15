@@ -9,9 +9,7 @@ class UserUtils {
 
   isLoggedIn() {
     if (!document.cookie.includes('access_token')) {
-      (async () => {
-        await this.refreshToken();
-      })();
+      this.refreshToken();
     }
     if (document.cookie.includes('access_token')) {
       try {
