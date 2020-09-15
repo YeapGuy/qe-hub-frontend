@@ -32,7 +32,6 @@ class UserUtils {
       this.refreshToken();
     }
     try {
-      console.log(jwt_decode(cookies.getItem('access_token')))
       return jwt_decode(cookies.getItem('access_token'));    
     } catch (err) {
       return false;
