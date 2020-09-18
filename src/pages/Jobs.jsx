@@ -9,6 +9,8 @@ import {
 import Wrapper from '../components/Wrapper';
 import ConfirmButton from '../components/ConfirmButton';
 
+import userUtils from '../services/userUtils';
+
 class Jobs extends React.Component {
   constructor() {
     super();
@@ -74,7 +76,7 @@ class Jobs extends React.Component {
                     <Table.Col>{job.income}</Table.Col>
                     <Table.Col>
                       <Link to={`/jobs/${job._id}`}><Button color="primary" size="sm">View</Button></Link>
-                      <ConfirmButton color="danger" size="sm" icon="trash-2" className="ml-1" action={() => this.onJobRemove(job._id)} />
+                      {userUtils.checkPerm("admin") && <ConfirmButton color="danger" size="sm" icon="trash-2" className="ml-1" action={() => this.onJobRemove(job._id)} />}  
                     </Table.Col>
                   </Table.Row>
                 })

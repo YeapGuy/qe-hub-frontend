@@ -11,6 +11,8 @@ import ErrorPage from './ErrorPage';
 import ConfirmButton from '../components/ConfirmButton'
 import getFormattedDate from '../utils/getFormattedDate';
 
+import userUtils from '../services/userUtils';
+
 class Jobs extends React.Component {
   constructor() {
     super();
@@ -79,7 +81,7 @@ class Jobs extends React.Component {
                       <Table.Col>{convoy.routeFrom + " - " + convoy.routeTo}</Table.Col>
                       <Table.Col>
                         <Link to={`/events/${convoy._id}`}><Button color="primary" size="sm">View</Button></Link>
-                        <ConfirmButton color="danger" size="sm" icon="trash-2" className="ml-1" action={() => this.onConvoyRemove(convoy._id)} />
+                        {userUtils.checkPerm("admin") && <ConfirmButton color="danger" size="sm" icon="trash-2" className="ml-1" action={() => this.onConvoyRemove(convoy._id)} />}
                       </Table.Col>
                     </Table.Row>
                   })
