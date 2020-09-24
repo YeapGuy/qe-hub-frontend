@@ -1,10 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
+import FullCalendar from '@fullcalendar/react'
+import dayGridPlugin from '@fullcalendar/daygrid'
+
 import {
   Page,
   Table,
-  Button
+  Button,
+  Form
 } from 'tabler-react';
 import Wrapper from '../components/Wrapper';
 import ErrorPage from './ErrorPage';
@@ -50,6 +54,10 @@ class Jobs extends React.Component {
       });
   }
 
+  onEventClick = ( eventClickInfo ) => {
+    this.props.history.push(`/events/${eventClickInfo.event._def.publicId}`);
+  }
+
   componentDidMount() {
     this.fetchConvoys();
   }
@@ -60,34 +68,55 @@ class Jobs extends React.Component {
     } else {
       return (
         <Wrapper>
-          <Page.Content title="Events List" subTitle="All times are converted to your local timezone.">
-            <Table
-              highlightRowOnHover
-            >
-              <Table.Header>
-                <tr>
-                  <Table.ColHeader>Convoy Date</Table.ColHeader>
-                  <Table.ColHeader>Title</Table.ColHeader>
-                  <Table.ColHeader>Route</Table.ColHeader>
-                  <Table.ColHeader>Actions</Table.ColHeader>
-                </tr>
-              </Table.Header>
-              <Table.Body>
-                {
-                  this.state.convoys.map(convoy => {
-                    return <Table.Row key={convoy._id}>
-                      <Table.Col>{getFormattedDate(new Date(convoy.convoyDate))}</Table.Col>
-                      <Table.Col>{convoy.name}</Table.Col>
-                      <Table.Col>{convoy.routeFrom + " - " + convoy.routeTo}</Table.Col>
-                      <Table.Col>
-                        <Link to={`/events/${convoy._id}`}><Button color="primary" size="sm">View</Button></Link>
-                        {userUtils.checkPerm("admin") && <ConfirmButton color="danger" size="sm" icon="trash-2" className="ml-1" action={() => this.onConvoyRemove(convoy._id)} />}
-                      </Table.Col>
-                    </Table.Row>
-                  })
+          <Page.Content
+            title="Events List"
+            subTitle="All times are converted to your local timezone."
+            options={(
+              <Form.Switch label="Calendar View" onClick={() => this.setState({ calView: !this.state.calView })} />
+            )}
+          >
+            {this.state.calView ? <FullCalendar
+              plugins={[dayGridPlugin]}
+              initialView="dayGridMonth"
+              themeSystem="bootstrap"
+              events={this.state.convoys.map(convoy => {
+                return {
+                  id: convoy._id,
+                  title: convoy.name,
+                  date: convoy.convoyDate
                 }
-              </Table.Body>
-            </Table>
+              })}
+              eventTimeFormat={{ hour: "numeric", minute: "2-digit", meridiem: false }}
+              eventClick={this.onEventClick}
+            />
+              : <Table
+                highlightRowOnHover
+              >
+                <Table.Header>
+                  <tr>
+                    <Table.ColHeader>Convoy Date</Table.ColHeader>
+                    <Table.ColHeader>Title</Table.ColHeader>
+                    <Table.ColHeader>Route</Table.ColHeader>
+                    <Table.ColHeader>Actions</Table.ColHeader>
+                  </tr>
+                </Table.Header>
+                <Table.Body>
+                  {
+                    this.state.convoys.map(convoy => {
+                      return <Table.Row key={convoy._id}>
+                        <Table.Col>{getFormattedDate(new Date(convoy.convoyDate))}</Table.Col>
+                        <Table.Col>{convoy.name}</Table.Col>
+                        <Table.Col>{convoy.routeFrom + " - " + convoy.routeTo}</Table.Col>
+                        <Table.Col>
+                          <Link to={`/events/${convoy._id}`}><Button color="primary" size="sm">View</Button></Link>
+                          {userUtils.checkPerm("admin") && <ConfirmButton color="danger" size="sm" icon="trash-2" className="ml-1" action={() => this.onConvoyRemove(convoy._id)} />}
+                        </Table.Col>
+                      </Table.Row>
+                    })
+                  }
+                </Table.Body>
+              </Table>
+            }
           </Page.Content>
         </Wrapper>
       )
