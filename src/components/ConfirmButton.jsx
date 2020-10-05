@@ -2,8 +2,8 @@ import React from 'react';
 import { Button } from 'tabler-react';
 
 class ConfirmButton extends React.Component {
-  constructor(props) {
-    super(props);
+  constructor() {
+    super();
     this.state = {
       clicks: 0
     }
