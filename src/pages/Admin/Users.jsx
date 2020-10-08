@@ -2,27 +2,58 @@ import React from 'react';
 
 import Wrapper from "../../components/Wrapper";
 
-import getFormattedDate from '../../utils/getFormattedDate';
-import getDateFromFormattedDate from '../../utils/getDateFromFormattedDate';
-
 import {
   Page,
   Card,
   Button,
   Form,
-  Grid,
-  Icon,
   Alert,
-  Text
+  Table
 } from 'tabler-react';
+import ConfirmButton from '../../components/ConfirmButton'
 
 class Users extends React.Component {
   constructor() {
     super();
     this.state = {
       addedAlert: false,
-      errorAlert: null
+      errorAlert: null,
+      users: []
     }
+  }
+
+  onUserRemove = async (id) => {
+    try {
+      const res = await fetch(`http://localhost:3001/users/${id}`, {
+        method: 'DELETE',
+        credentials: 'include'
+      });
+      if (res.status !== 200) {
+        this.setState({ errorAlert: `Error ${res.status}: ${res.statusText}` });
+        window.scrollTo(0, 0);
+      } else {
+        this.fetchUsers();
+      }
+    } catch (err) {
+      console.error(err);
+      this.setState({ errorAlert: err.toString() });
+      window.scrollTo(0, 0);
+    }
+  }
+
+  fetchUsers = () => {
+    fetch(`http://localhost:3001/users`, { credentials: 'include' })
+      .then(res => res.json())
+      .then(fetched => this.setState({ users: fetched }))
+      .catch(err => {
+        console.error(err);
+        this.setState({ errorAlert: err.toString() });
+        window.scrollTo(0, 0);
+      });
+  }
+
+  componentDidMount() {
+    this.fetchUsers();
   }
 
   handleSubmit = async (e) => {
@@ -78,6 +109,39 @@ class Users extends React.Component {
                 <Button color="primary" icon="plus" type="submit">Add</Button>
               </Card.Footer>
             </Form>
+          </Card>
+
+          <Card>
+            <Card.Header>
+              <Card.Title>Drivers List</Card.Title>
+            </Card.Header>
+            <Card.Body>
+              <Table highlightRowOnHover>
+                <Table.Header>
+                  <tr>
+                    <Table.ColHeader>Discord ID</Table.ColHeader>
+                    <Table.ColHeader>Username</Table.ColHeader>
+                    <Table.ColHeader>Permission Level</Table.ColHeader>
+                    <Table.ColHeader>Role</Table.ColHeader>
+                  </tr>
+                </Table.Header>
+                <Table.Body>
+                  {
+                    this.state.users.map(user => {
+                      return <Table.Row key={user._id}>
+                        <Table.Col>{user.discordID}</Table.Col>
+                        <Table.Col>{user.username}</Table.Col>
+                        <Table.Col>{user.permLevel}</Table.Col>
+                        <Table.Col>{user.role}</Table.Col>
+                        <Table.Col>
+                          <ConfirmButton color="danger" size="sm" icon="trash-2" className="ml-1" action={() => this.onUserRemove(user._id)} />
+                        </Table.Col>
+                      </Table.Row>
+                    })
+                  }
+                </Table.Body>
+              </Table>
+            </Card.Body>
           </Card>
         </Page.Content>
       </Wrapper>
