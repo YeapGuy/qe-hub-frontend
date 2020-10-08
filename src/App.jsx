@@ -20,39 +20,39 @@ const App = () => {
       <Switch>
         <Route path="/login" component={Login} />
 
-        <PrivateRoute requiredPerms={["driver", "eventM", "HR", "admin"]} exact path="/">
+        <PrivateRoute requiredPerms={["driver", "eventM", "HR", "admin", "superadmin"]} exact path="/">
           <Home />
         </PrivateRoute>
 
-        <PrivateRoute requiredPerms={["driver", "eventM", "HR", "admin"]} exact path="/jobs">
+        <PrivateRoute requiredPerms={["driver", "eventM", "HR", "admin", "superadmin"]} exact path="/jobs">
           <Jobs />
         </PrivateRoute>
 
-        <PrivateRoute requiredPerms={["driver", "eventM", "HR", "admin"]} path="/jobs/:id">
+        <PrivateRoute requiredPerms={["driver", "eventM", "HR", "admin", "superadmin"]} path="/jobs/:id">
           <Job />
         </PrivateRoute>
 
-        <PrivateRoute requiredPerms={["driver", "eventM", "HR", "admin"]} exact path="/events">
+        <PrivateRoute requiredPerms={["driver", "eventM", "HR", "admin", "superadmin"]} exact path="/events">
           <Events />
         </PrivateRoute>
 
-        <PrivateRoute requiredPerms={["driver", "eventM", "HR", "admin"]} path="/events/:id">
+        <PrivateRoute requiredPerms={["driver", "eventM", "HR", "admin", "superadmin"]} path="/events/:id">
           <Event />
         </PrivateRoute>
 
-        <PrivateRoute requiredPerms={["driver", "eventM", "HR", "admin"]} path="/tracker">
+        <PrivateRoute requiredPerms={["driver", "eventM", "HR", "admin", "superadmin"]} path="/tracker">
           <Tracker />
         </PrivateRoute>
 
-        <PrivateRoute requiredPerms={["admin"]} exact path="/admin">
+        <PrivateRoute requiredPerms={["admin", "superadmin"]} exact path="/admin">
           <Admin />
         </PrivateRoute>
 
-        <PrivateRoute requiredPerms={["HR", "admin"]} exact path="/admin/users">
+        <PrivateRoute requiredPerms={["HR", "admin", "superadmin"]} exact path="/admin/users">
           <AdminUsers />
         </PrivateRoute>
 
-        <PrivateRoute requiredPerms={["eventM", "admin"]} exact path="/admin/events">
+        <PrivateRoute requiredPerms={["eventM", "admin", "superadmin"]} exact path="/admin/events">
           <AdminEvents />
         </PrivateRoute>
 

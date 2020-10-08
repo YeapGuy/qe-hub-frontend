@@ -36,7 +36,7 @@ const navBarItems = [
   },
 ]
 
-if (user.permLevel === "admin") {
+if (user.permLevel === "admin" || user.permLevel === "superadmin") {
   navBarItems.push({
     value: "Admin",
     icon: "settings",

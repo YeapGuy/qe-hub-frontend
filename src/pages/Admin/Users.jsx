@@ -12,6 +12,17 @@ import {
 } from 'tabler-react';
 import ConfirmButton from '../../components/ConfirmButton'
 
+import userUtils from '../../services/userUtils';
+
+const checkDeletePerm = (userToDeletePerm) => {
+  const currentUser = userUtils.getUser()
+  if (userUtils.permissionList.indexOf(currentUser.permLevel) > userUtils.permissionList.indexOf(userToDeletePerm)) {
+    return true;
+  } else {
+    return false;
+  }
+}
+
 class Users extends React.Component {
   constructor() {
     super();
@@ -75,6 +86,7 @@ class Users extends React.Component {
         this.setState({ errorAlert: `Error ${res.status}: ${res.statusText}` });
       } else {
         this.setState({ addedAlert: true })
+        this.fetchUsers();
       }
     } catch (err) {
       console.error(err);
@@ -134,7 +146,7 @@ class Users extends React.Component {
                         <Table.Col>{user.permLevel}</Table.Col>
                         <Table.Col>{user.role}</Table.Col>
                         <Table.Col>
-                          <ConfirmButton color="danger" size="sm" icon="trash-2" className="ml-1" action={() => this.onUserRemove(user._id)} />
+                          {checkDeletePerm(user.permLevel) && <ConfirmButton color="danger" size="sm" icon="trash-2" className="ml-1" action={() => this.onUserRemove(user._id)} />}
                         </Table.Col>
                       </Table.Row>
                     })
