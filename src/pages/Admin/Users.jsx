@@ -14,9 +14,9 @@ import ConfirmButton from '../../components/ConfirmButton'
 
 import userUtils from '../../services/userUtils';
 
-const checkDeletePerm = (userToDeletePerm) => {
-  const currentUser = userUtils.getUser()
-  if (userUtils.permissionList.indexOf(currentUser.permLevel) > userUtils.permissionList.indexOf(userToDeletePerm)) {
+const currentUser = userUtils.getUser();
+const checkEditPerm = (userToEditPerm) => {
+  if (userUtils.permissionList.indexOf(currentUser.permLevel) > userUtils.permissionList.indexOf(userToEditPerm)) {
     return true;
   } else {
     return false;
@@ -110,9 +110,9 @@ class Users extends React.Component {
                 <Form.Group label="Permission Level">
                   <Form.Select name="permLevel">
                     <option value="driver">Driver</option>
-                    <option value="eventM">Event Manager</option>
-                    <option value="HR">Human Resources</option>
-                    <option value="admin">Administrator</option>
+                    {checkEditPerm("HR") && <option value="eventM">Event Manager</option>}
+                    {checkEditPerm("HR") && <option value="HR">Human Resources</option>}
+                    {checkEditPerm("admin") && <option value="admin">Administrator</option>}
                   </Form.Select>
                 </Form.Group>
                 <Form.Input required name="role" label="Role" placeholder="The user's position in the company" />
@@ -146,7 +146,7 @@ class Users extends React.Component {
                         <Table.Col>{user.permLevel}</Table.Col>
                         <Table.Col>{user.role}</Table.Col>
                         <Table.Col>
-                          {checkDeletePerm(user.permLevel) && <ConfirmButton color="danger" size="sm" icon="trash-2" className="ml-1" action={() => this.onUserRemove(user._id)} />}
+                          {checkEditPerm(user.permLevel) && <ConfirmButton color="danger" size="sm" icon="trash-2" className="ml-1" action={() => this.onUserRemove(user._id)} />}
                         </Table.Col>
                       </Table.Row>
                     })
