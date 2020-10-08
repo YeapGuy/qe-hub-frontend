@@ -27,6 +27,13 @@ const navBarItems = [
     LinkComponent: withRouter(NavLink),
     useExact: true,
   },
+  {
+    value: "Tracker",
+    icon: "truck",
+    to: "/tracker",
+    LinkComponent: withRouter(NavLink),
+    useExact: true,
+  },
 ]
 
 if (user.permLevel === "admin") {
