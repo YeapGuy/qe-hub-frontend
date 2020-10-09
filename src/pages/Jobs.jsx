@@ -72,7 +72,7 @@ class Jobs extends React.Component {
                 this.state.jobs.map(job => {
                   return <Table.Row key={job._id}>
                     <Table.Col>{job.driverID}</Table.Col>
-                    <Table.Col>{job.distance}</Table.Col>
+                    <Table.Col>{job.distance + " km"}</Table.Col>
                     <Table.Col>{job.income}</Table.Col>
                     <Table.Col>
                       <Link to={`/jobs/${job._id}`}><Button color="primary" size="sm">View</Button></Link>

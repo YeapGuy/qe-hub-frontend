@@ -52,8 +52,12 @@ class Job extends React.Component {
             {this.state.loading ? <Loader /> :
               <Grid.Row>
                 <Grid.Col width={12} md={6} lg={3}>
-                  <h5>ID</h5>
+                  <h5>Job ID</h5>
                   <p>{this.state.job._id}</p>
+                </Grid.Col>
+                <Grid.Col width={12} md={6} lg={3}>
+                  <h5>Income</h5>
+                  <p>{this.state.job.income}</p>
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
                   <h5>Cargo</h5>
@@ -64,12 +68,12 @@ class Job extends React.Component {
                   <p>{this.state.job.weight}</p>
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
-                  <h5>Source City</h5>
-                  <p>{this.state.job.source}</p>
+                  <h5>Source</h5>
+                  <p>{this.state.job.source_city + " - " + this.state.job.source_company}</p>
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
-                  <h5>Destination City</h5>
-                  <p>{this.state.job.destination}</p>
+                  <h5>Destination</h5>
+                  <p>{this.state.job.destination_city + " - " + this.state.job.destination_company}</p>
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
                   <h5>Distance</h5>
@@ -80,20 +84,16 @@ class Job extends React.Component {
                   <p>{this.state.job.damage}</p>
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
-                  <h5>Fuel</h5>
-                  <p>{this.state.job.fuel}</p>
-                </Grid.Col>
-                <Grid.Col width={12} md={6} lg={3}>
-                  <h5>Collisions</h5>
-                  <p>{this.state.job.collisions}</p>
-                </Grid.Col>
-                <Grid.Col width={12} md={6} lg={3}>
                   <h5>Speeding</h5>
                   <p>{this.state.job.speeding}</p>
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
                   <h5>Market</h5>
                   <p>{this.state.job.market}</p>
+                </Grid.Col>
+                <Grid.Col width={12} md={6} lg={3}>
+                  <h5>Game</h5>
+                  <p>{this.state.job.game}</p>
                 </Grid.Col>
               </Grid.Row>
             }
