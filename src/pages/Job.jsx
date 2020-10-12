@@ -84,10 +84,6 @@ class Job extends React.Component {
                   <p>{this.state.job.damage}</p>
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
-                  <h5>Speeding</h5>
-                  <p>{this.state.job.speeding}</p>
-                </Grid.Col>
-                <Grid.Col width={12} md={6} lg={3}>
                   <h5>Market</h5>
                   <p>{this.state.job.market}</p>
                 </Grid.Col>
