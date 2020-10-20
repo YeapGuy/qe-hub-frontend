@@ -80,7 +80,7 @@ const Wrapper = (props) => {
             "profile",
             { icon: "settings", value: "Settings", to: "/settings" },
             "divider",
-            { icon: "log-out", value: "Log out", onClick: async () => { userUtils.logout(); history.push('/login'); } },
+            { icon: "log-out", value: "Log out", onClick: () => { userUtils.logout(); history.push('/login'); } },
           ],
         },
         notificationsTray: {
