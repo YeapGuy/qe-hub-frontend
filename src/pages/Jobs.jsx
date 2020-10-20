@@ -73,7 +73,7 @@ class Jobs extends React.Component {
                   return <Table.Row key={job._id}>
                     <Table.Col>{job.driver.username}</Table.Col>
                     <Table.Col>{job.distance + " km"}</Table.Col>
-                    <Table.Col>{job.income}</Table.Col>
+                    <Table.Col>{"€" + job.income}</Table.Col>
                     <Table.Col>
                       <Link to={`/jobs/${job._id}`}><Button color="primary" size="sm">View</Button></Link>
                       {userUtils.checkPerm(["admin", "superadmin"]) && <ConfirmButton color="danger" size="sm" icon="trash-2" className="ml-1" action={() => this.onJobRemove(job._id)} />}  
