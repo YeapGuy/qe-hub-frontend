@@ -6,6 +6,7 @@ import Jobs from './pages/Jobs';
 import Job from './pages/Job';
 import Events from './pages/Events';
 import Event from './pages/Event';
+import User from './pages/User';
 import Tracker from './pages/Tracker';
 import Admin from './pages/Admin/Admin'
 import AdminUsers from './pages/Admin/Users'
@@ -38,6 +39,10 @@ const App = () => {
 
         <PrivateRoute requiredPerms={["driver", "eventM", "HR", "admin", "superadmin"]} path="/events/:id">
           <Event />
+        </PrivateRoute>
+
+        <PrivateRoute requiredPerms={["driver", "eventM", "HR", "admin", "superadmin"]} path="/users/:id">
+          <User />
         </PrivateRoute>
 
         <PrivateRoute requiredPerms={["driver", "eventM", "HR", "admin", "superadmin"]} path="/tracker">
