@@ -2,14 +2,23 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 import Wrapper from "../components/Wrapper";
+import ConfirmButton from "../components/ConfirmButton";
 
 import {
   Page,
+  Container,
+  Card,
+  Form,
+  Text,
+  Table,
+  Alert,
   Grid,
   Loader,
   Button
 } from 'tabler-react';
 import ErrorPage from './ErrorPage';
+
+import userUtils from "../services/userUtils";
 
 class User extends React.Component {
   constructor() {
@@ -17,7 +26,9 @@ class User extends React.Component {
     this.state = {
       userData: {},
       loading: true,
-      error: null
+      error: null,
+      addedAlert: null,
+      errorAlert: null
     }
   }
 
@@ -38,23 +49,106 @@ class User extends React.Component {
     }
   }
 
+  handleSubmit = async (e) => {
+    e.preventDefault();
+    const { bio } = e.target;
+    const newUserData = {
+      ...this.state.userData,
+      bio: bio.value
+    }
+    try {
+      const res = await fetch(`http://localhost:3001/users/${userUtils.getUser().id}`, {
+        method: 'PUT',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newUserData)
+      });
+      if (res.status !== 200) {
+        this.setState({ errorAlert: `Error ${res.status}: ${res.statusText}` });
+      } else {
+        this.setState({ addedAlert: true, userData: newUserData })
+      }
+    } catch (err) {
+      console.error(err);
+      this.setState({ errorAlert: err.toString() });
+    }
+  }
 
   render() {
     if (this.state.error) {
-      return <ErrorPage err={this.state.error}/>
+      return <ErrorPage err={this.state.error} />
     } else {
       return (
         <Wrapper>
-          <Page.Content
-            title="User Profile"
-          >
+          <Page.Content>
             {this.state.loading ? <Loader /> :
-              <Grid.Row>
-                <Grid.Col width={12} md={6} lg={3}>
-                  <h5>Username</h5>
-                  <p>{this.state.userData.username}</p>
-                </Grid.Col>
-              </Grid.Row>
+              <div className="my-3 my-md-5">
+                <Container>
+                  <Grid.Row>
+                    <Grid.Col lg={4}>
+                      <Card className="mt-7">
+                        <Card.Body className="text-center">
+                          <img className="card-profile-img" alt="Avatar" src={`https://cdn.discordapp.com/avatars/${this.state.userData.discordID}/${this.state.userData.avatarHash}.png?size=256`} />
+                          <h3 className="mb-0">{this.state.userData.username}</h3>
+                          <Text.Small>{`#${this.state.userData.discriminator}`}</Text.Small>
+                          {this.state.userData.bio && <p className="mt-2">{this.state.userData.bio}</p>}
+                        </Card.Body>
+                      </Card>
+                      <Card>
+                        <Card.Header>
+                          <Card.Title>Edit Profile</Card.Title>
+                        </Card.Header>
+                        <Card.Body>
+                          {this.state.addedAlert && <Alert icon="check" type="success" isDismissible onDismissClick={() => {this.setState({ addedAlert: null })}}>Successfully updated</Alert>}
+                          {this.state.errorAlert && <Alert icon="alert-triangle" type="danger" isDismissible onDismissClick={() => {this.setState({ errorAlert: null })}}>{this.state.errorAlert}</Alert>}
+                          <Form onSubmit={this.handleSubmit}>
+                            <Form.Textarea name="bio" label="Bio" rows={5} defaultValue={this.state.userData.bio} />
+                            <Form.Footer>
+                              <Button color="primary" block>Update</Button>
+                            </Form.Footer>
+                          </Form>
+                        </Card.Body>
+                      </Card>
+                    </Grid.Col>
+                    <Grid.Col lg={8}>
+                      <Card className="mt-7">
+                        <Card.Header>
+                          <Card.Title>
+                            Jobs
+                          </Card.Title>
+                        </Card.Header>
+                        <Card.Body>
+                          <Table
+                            highlightRowOnHover
+                          >
+                            <Table.Header>
+                              <tr>
+                                <Table.ColHeader>Distance</Table.ColHeader>
+                                <Table.ColHeader>Income</Table.ColHeader>
+                                <Table.ColHeader>Action</Table.ColHeader>
+                              </tr>
+                            </Table.Header>
+                            <Table.Body>
+                              {
+                                this.state.userData.jobs.map(job => {
+                                  return <Table.Row key={job._id}>
+                                    <Table.Col>{job.distance + " km"}</Table.Col>
+                                    <Table.Col>{"£" + job.income}</Table.Col>
+                                    <Table.Col>
+                                      <Link to={`/jobs/${job._id}`}><Button color="primary" size="sm">View</Button></Link>
+                                      {userUtils.checkPerm(["admin", "superadmin"]) && <ConfirmButton color="danger" size="sm" icon="trash-2" className="ml-1" action={() => this.onJobRemove(job._id)} />}
+                                    </Table.Col>
+                                  </Table.Row>
+                                })
+                              }
+                            </Table.Body>
+                          </Table>
+                        </Card.Body>
+                      </Card>
+                    </Grid.Col>
+                  </Grid.Row>
+                </Container>
+              </div>
             }
           </Page.Content>
         </Wrapper>
