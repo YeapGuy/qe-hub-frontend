@@ -57,7 +57,7 @@ class Job extends React.Component {
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
                   <h5>Income</h5>
-                  <p>{this.state.job.income}</p>
+                  <p>{"£" + this.state.job.income}</p>
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
                   <h5>Cargo</h5>
@@ -65,7 +65,7 @@ class Job extends React.Component {
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
                   <h5>Weight</h5>
-                  <p>{this.state.job.weight}</p>
+                  <p>{(this.state.job.weight / 1000).toFixed(1) + " tonnes"}</p>
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
                   <h5>Source</h5>
@@ -77,11 +77,11 @@ class Job extends React.Component {
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
                   <h5>Distance</h5>
-                  <p>{this.state.job.distance}</p>
+                  <p>{this.state.job.distance + " km"}</p>
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
                   <h5>Damage</h5>
-                  <p>{this.state.job.damage}</p>
+                  <p>{this.state.job.damage + "%"}</p>
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
                   <h5>Market</h5>
@@ -89,7 +89,7 @@ class Job extends React.Component {
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
                   <h5>Game</h5>
-                  <p>{this.state.job.game}</p>
+                  <p>{this.state.job.game.toUpperCase()}</p>
                 </Grid.Col>
               </Grid.Row>
             }
