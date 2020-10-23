@@ -47,7 +47,7 @@ class Job extends React.Component {
         <Wrapper>
           <Page.Content
             title="Job Details"
-            options={<Link to="/jobs"><Button pill color="primary" icon="chevron-left">Back</Button></Link>}
+            options={<Button pill color="primary" icon="chevron-left" onClick={() => this.props.history.goBack()}>Back</Button>}
           >
             {this.state.loading ? <Loader /> :
               <Grid.Row>
