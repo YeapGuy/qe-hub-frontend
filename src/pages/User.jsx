@@ -19,6 +19,7 @@ import {
 import ErrorPage from './ErrorPage';
 
 import userUtils from "../services/userUtils";
+const user = userUtils.getUser();
 
 class User extends React.Component {
   constructor() {
@@ -57,7 +58,7 @@ class User extends React.Component {
       bio: bio.value
     }
     try {
-      const res = await fetch(`http://localhost:3001/users/${userUtils.getUser().id}`, {
+      const res = await fetch(`http://localhost:3001/users/${user.id}`, {
         method: 'PUT',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
@@ -94,21 +95,22 @@ class User extends React.Component {
                           {this.state.userData.bio && <p className="mt-2">{this.state.userData.bio}</p>}
                         </Card.Body>
                       </Card>
-                      <Card>
-                        <Card.Header>
-                          <Card.Title>Edit Profile</Card.Title>
-                        </Card.Header>
-                        <Card.Body>
-                          {this.state.addedAlert && <Alert icon="check" type="success" isDismissible onDismissClick={() => {this.setState({ addedAlert: null })}}>Successfully updated</Alert>}
-                          {this.state.errorAlert && <Alert icon="alert-triangle" type="danger" isDismissible onDismissClick={() => {this.setState({ errorAlert: null })}}>{this.state.errorAlert}</Alert>}
-                          <Form onSubmit={this.handleSubmit}>
-                            <Form.Textarea name="bio" label="Bio" rows={5} defaultValue={this.state.userData.bio} />
-                            <Form.Footer>
-                              <Button color="primary" block>Update</Button>
-                            </Form.Footer>
-                          </Form>
-                        </Card.Body>
-                      </Card>
+                      {this.props.match.params.id === user.id &&
+                        <Card>
+                          <Card.Header>
+                            <Card.Title>Edit Profile</Card.Title>
+                          </Card.Header>
+                          <Card.Body>
+                            {this.state.addedAlert && <Alert icon="check" type="success" isDismissible onDismissClick={() => { this.setState({ addedAlert: null }) }}>Successfully updated</Alert>}
+                            {this.state.errorAlert && <Alert icon="alert-triangle" type="danger" isDismissible onDismissClick={() => { this.setState({ errorAlert: null }) }}>{this.state.errorAlert}</Alert>}
+                            <Form onSubmit={this.handleSubmit}>
+                              <Form.Textarea name="bio" label="Bio" rows={5} defaultValue={this.state.userData.bio} />
+                              <Form.Footer>
+                                <Button color="primary" block>Update</Button>
+                              </Form.Footer>
+                            </Form>
+                          </Card.Body>
+                        </Card>}
                     </Grid.Col>
                     <Grid.Col lg={8}>
                       <Card className="mt-7">
