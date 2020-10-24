@@ -68,6 +68,37 @@ class Tracker extends React.Component {
                     disabled={!(this.state.trackerVersion && this.state.trackerVersion.match(/^\d/))} >Download</Button>
                 </Card.Footer>
               </Card>
+              <Card>
+                <Card.Header>
+                  <Card.Title>FAQ</Card.Title>
+                </Card.Header>
+                <Card.Body>
+                  <h4>Why isn't "Playing Quality Express VTC" showing as my Discord status?</h4>
+                  <h5>• I see "Playing TruckersMP" instead.</h5>
+                  <p>
+                    Since TruckersMP has their own Rich Presence (Discord status), you need to disable it.
+                    You can do so in TruckersMP settings (cog wheel icon in the tab menu): turn off "Discord Rich Presence" and then the tracker will display as your status.
+                  </p>
+                  <h5 className="mt-3">• I see "Playing Euro Truck Simulator 2" instead.</h5>
+                  <p>
+                    Check if there's a Quality Express icon in the system tray (bottom right of the screen - for example Steam displays there too).
+                    If not, start the tracker, without it running, no status will display. (You can launch it from the Start Menu, or desktop icon if you chose to create one.)
+                  </p>
+                  <h5 className="mt-3">• I see no status.</h5>
+                  <p>
+                    Firstly, is the game running? The Quality Express VTC status will only display while you're in-game.
+                    Secondly, make sure you have Game Activity enabled in Discord as seen below; and that Euro Truck Simulator 2 (or American Truck Simulator) is listed in the game list there.<br />
+                    If ETS2/ATS isn't listed, you can add it by clicking "Add it!" (highlighted blue in the screenshot below).<br />
+                  </p>
+                  <img src="https://i.yeapguy.gq/24-10-20_14-47.png" width="800" /><br />
+                  <h4 className="mt-4">Why are my jobs not being logged?</h4>
+                  <p>
+                    Was the tracker running while you were delivering? If not, that's why. The tracker needs to be on all the time while you're in game to log jobs.
+                    That's the exact reason auto-startup with Windows is a recommended option in the installer.<br />
+                    If you're sure the tracker was running while you were playing, go to the <Tag>#『📋』beta-hub</Tag> channel in Discord, and ask for help.
+                  </p>
+                </Card.Body>
+              </Card>
             </Grid.Col>
           </Grid.Row>
         </Page.Content>
