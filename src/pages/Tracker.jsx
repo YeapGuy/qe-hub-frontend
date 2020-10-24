@@ -90,11 +90,12 @@ class Tracker extends React.Component {
                     Secondly, make sure you have Game Activity enabled in Discord as seen below; and that Euro Truck Simulator 2 (or American Truck Simulator) is listed in the game list there.<br />
                     If ETS2/ATS isn't listed, you can add it by clicking "Add it!" (highlighted blue in the screenshot below).<br />
                   </p>
-                  <img src="https://i.yeapguy.gq/24-10-20_14-47.png" width="800" /><br />
+                  <img src="https://i.yeapguy.gq/24-10-20_14-47.png" width="800" alt="Discord explanation screenshot" /><br />
                   <h4 className="mt-4">Why are my jobs not being logged?</h4>
                   <p>
                     Was the tracker running while you were delivering? If not, that's why. The tracker needs to be on all the time while you're in game to log jobs.
                     That's the exact reason auto-startup with Windows is a recommended option in the installer.<br />
+                    {/* eslint-disable-next-line */}
                     If you're sure the tracker was running while you were playing, go to the <Tag>#『📋』beta-hub</Tag> channel in Discord, and ask for help.
                   </p>
                 </Card.Body>
