@@ -100,9 +100,9 @@ class User extends React.Component {
                           <Card.Header>
                             <Card.Title>Edit Profile</Card.Title>
                           </Card.Header>
+                          {this.state.addedAlert && <Card.Alert color="success">Successfully updated</Card.Alert>}
+                          {this.state.errorAlert && <Card.Alert color="danger">{this.state.errorAlert}</Card.Alert>}
                           <Card.Body>
-                            {this.state.addedAlert && <Alert icon="check" type="success" isDismissible onDismissClick={() => { this.setState({ addedAlert: null }) }}>Successfully updated</Alert>}
-                            {this.state.errorAlert && <Alert icon="alert-triangle" type="danger" isDismissible onDismissClick={() => { this.setState({ errorAlert: null }) }}>{this.state.errorAlert}</Alert>}
                             <Form onSubmit={this.handleSubmit}>
                               <Form.Textarea name="bio" label="Bio" rows={5} defaultValue={this.state.userData.bio} />
                               <Form.Footer>
