@@ -78,8 +78,7 @@ const Wrapper = (props) => {
           description: user.role,
           options: [
             { icon: "user", value: "Profile", onClick: () => { history.push(`/users/${userUtils.getUser().id}`); } },
-            { icon: "settings", value: "Settings", to: "/settings" },
-            "divider",
+            /* "divider", */
             { icon: "log-out", value: "Log out", onClick: () => { userUtils.logout(); history.push('/login'); } },
           ],
         },
