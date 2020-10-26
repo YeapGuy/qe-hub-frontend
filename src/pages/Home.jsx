@@ -236,8 +236,8 @@ class Home extends React.Component {
                         data={{
                           columns: [
                             // each columns data
-                            ["data1", stats.company.donutGraphs.type.multiplayerPercentage],
-                            ["data2", stats.company.donutGraphs.type.singleplayerPercentage],
+                            ["data1", stats.company.charts.type.multiplayerPercentage],
+                            ["data2", stats.company.charts.type.singleplayerPercentage],
                           ],
                           type: "donut", // default type of chart
                           colors: {
@@ -272,11 +272,11 @@ class Home extends React.Component {
                         data={{
                           columns: [
                             // each columns data
-                            ["data1", stats.company.donutGraphs.market.quickJobPercentage],
-                            ["data2", stats.company.donutGraphs.market.cargoMarketPercentage],
-                            ["data3", stats.company.donutGraphs.market.freightMarketPercentage],
-                            ["data4", stats.company.donutGraphs.market.externalMarketPercentage],
-                            ["data5", stats.company.donutGraphs.market.externalContractsPercentage],
+                            ["data1", stats.company.charts.market.quickJobPercentage],
+                            ["data2", stats.company.charts.market.cargoMarketPercentage],
+                            ["data3", stats.company.charts.market.freightMarketPercentage],
+                            ["data4", stats.company.charts.market.externalMarketPercentage],
+                            ["data5", stats.company.charts.market.externalContractsPercentage],
                           ],
                           type: "pie", // default type of chart
                           colors: {
