@@ -228,7 +228,7 @@ class Home extends React.Component {
                 <Grid.Col width={12} lg={3}>
                   <Card>
                     <Card.Header>
-                      <Card.Title>Job length</Card.Title>
+                      <Card.Title>Job types in the past 7 days</Card.Title>
                     </Card.Header>
                     <Card.Body>
                       <C3Chart
@@ -236,8 +236,8 @@ class Home extends React.Component {
                         data={{
                           columns: [
                             // each columns data
-                            ["data1", 63],
-                            ["data2", 37],
+                            ["data1", stats.company.donutGraphs.type.multiplayerPercentage],
+                            ["data2", stats.company.donutGraphs.type.singleplayerPercentage],
                           ],
                           type: "donut", // default type of chart
                           colors: {
@@ -246,8 +246,8 @@ class Home extends React.Component {
                           },
                           names: {
                             // name of each serie
-                            data1: "Maximum",
-                            data2: "Minimum",
+                            data1: "Multiplayer",
+                            data2: "Singleplayer",
                           },
                         }}
                         legend={{
@@ -264,7 +264,7 @@ class Home extends React.Component {
                 <Grid.Col width={12} lg={3}>
                   <Card>
                     <Card.Header>
-                      <Card.Title>Job type</Card.Title>
+                      <Card.Title>Job markets in the past 7 days</Card.Title>
                     </Card.Header>
                     <Card.Body>
                       <C3Chart
@@ -272,24 +272,27 @@ class Home extends React.Component {
                         data={{
                           columns: [
                             // each columns data
-                            ["data1", 63],
-                            ["data2", 44],
-                            ["data3", 12],
-                            ["data4", 14],
+                            ["data1", stats.company.donutGraphs.market.quickJobPercentage],
+                            ["data2", stats.company.donutGraphs.market.cargoMarketPercentage],
+                            ["data3", stats.company.donutGraphs.market.freightMarketPercentage],
+                            ["data4", stats.company.donutGraphs.market.externalMarketPercentage],
+                            ["data5", stats.company.donutGraphs.market.externalContractsPercentage],
                           ],
                           type: "pie", // default type of chart
                           colors: {
-                            data1: colors["blue-darker"],
-                            data2: colors["blue"],
-                            data3: colors["blue-light"],
-                            data4: colors["blue-lighter"],
+                            data1: colors["blue-lighter"],
+                            data2: colors["blue-light"],
+                            data3: colors["blue"],
+                            data4: colors["blue-dark"],
+                            data5: colors["blue-darker"],
                           },
                           names: {
                             // name of each serie
-                            data1: "A",
-                            data2: "B",
-                            data3: "C",
-                            data4: "D",
+                            data1: "Quick Job",
+                            data2: "Cargo Market",
+                            data3: "Freight Market",
+                            data4: "External Market",
+                            data5: "External Contracts",
                           },
                         }}
                         legend={{
