@@ -204,9 +204,9 @@ class Home extends React.Component {
                         color="blue"
                         icon="box"
                         header={
-                          <a href="#">
+                          <>
                             {stats.user.jobs.total} <small>jobs logged by you</small>
-                          </a>
+                          </>
                         }
                         footer={`${stats.user.jobs.today} today`}
                       />
@@ -216,9 +216,9 @@ class Home extends React.Component {
                         color="green"
                         icon="globe"
                         header={
-                          <a href="#">
+                          <>
                             {stats.user.distance.total} km <small>driven by you</small>
-                          </a>
+                          </>
                         }
                         footer={`${stats.user.distance.today} km today`}
                       />
