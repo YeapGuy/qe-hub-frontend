@@ -15,6 +15,10 @@ import CopyButton from '../components/CopyButton';
 
 const user = userUtils.getUser();
 
+const secretCode = () => {
+  alert("You found me! Congratulations!")
+}
+
 class Tracker extends React.Component {
   constructor() {
     super()
@@ -50,8 +54,8 @@ class Tracker extends React.Component {
                   <Card.Title>Download</Card.Title>
                   {this.state.trackerVersion && <Tag className="ml-2">
                     {this.state.trackerVersion.match(/^\d/) ?
-                      <><span className="text-green mr-1">•</span> v{this.state.trackerVersion}</> :
-                      <><span className="text-red mr-1">•</span> {this.state.trackerVersion}</>}
+                      <><span className="text-green mr-1" onClick={secretCode}>•</span> v{this.state.trackerVersion}</> :
+                      <><span className="text-red mr-1" onClick={secretCode}>•</span> {this.state.trackerVersion}</>}
                   </Tag>}
                 </Card.Header>
                 <Card.Body>
