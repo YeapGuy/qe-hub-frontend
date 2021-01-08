@@ -5,7 +5,7 @@ import Wrapper from "../../components/Wrapper";
 import {
   Page
 } from 'tabler-react';
-import ErrorPage from '../ErrorPage';
+// import ErrorPage from '../ErrorPage';
 
 const Admin = () => {
   return (
