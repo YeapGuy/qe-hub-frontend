@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink, withRouter, useHistory } from "react-router-dom";
+import { NavLink, withRouter } from "react-router-dom";
 import { Site } from "tabler-react";
 
 import userUtils from '../services/userUtils';
@@ -65,7 +65,6 @@ if (user.permLevel === "admin" || user.permLevel === "superadmin") {
 }
 
 const Wrapper = (props) => {
-  const history = useHistory();
   const notificationsList = [{ time: "You have no notifications.", unread: false }];
   return (
     <Site.Wrapper
