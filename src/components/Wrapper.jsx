@@ -66,7 +66,7 @@ if (user.permLevel === "admin" || user.permLevel === "superadmin") {
 
 const Wrapper = (props) => {
   const history = useHistory();
-  const notificationsList = [{ avatarURL: "/tick_icon.png", message: (<>You're all sorted!</>), time: "You have no notifications.", unread: false }];
+  const notificationsList = [{ time: "You have no notifications.", unread: false }];
   return (
     <Site.Wrapper
       headerProps={{
