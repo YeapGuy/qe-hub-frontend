@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink, withRouter } from "react-router-dom";
-import { Site } from "tabler-react";
+import { Site, Page } from "tabler-react";
 
 import userUtils from '../services/userUtils';
 
@@ -67,32 +67,29 @@ if (user.permLevel === "admin" || user.permLevel === "superadmin") {
 const Wrapper = (props) => {
   const notificationsList = [{ time: "You have no notifications.", unread: false }];
   return (
-    <Site.Wrapper
-      headerProps={{
-        imageURL: "/logo_square.png",
-        alt: "Quality Express Logo",
-        href: "/",
-        accountDropdown: {
-          avatarURL: user.avatarURL,
-          name: user.username,
-          description: user.role,
-          options: [
-            { icon: "user", value: "Profile", to: `/users/${userUtils.getUser().id}` },
-            /* "divider", */
-            { icon: "log-out", value: "Log out", onClick: () => { userUtils.logout(); }, to: '/login' },
-          ],
-        },
-        notificationsTray: {
-          notificationsObjects: notificationsList,
-          unread: notificationsList.filter(notification => notification.unread === true).length > 0 ? true : false
-        },
-      }}
-      navProps={{
-        itemsObjects: navBarItems
-      }}
-    >
-      {props.children}
-    </Site.Wrapper>
+    <Page>
+      <Page.Main>
+        <Site.Header imageURL="/logo_square.png"
+          alt="Quality Express Logo"
+          href="/"
+          accountDropdown={{
+            avatarURL: user.avatarURL,
+            name: user.username,
+            description: user.role,
+            options: [
+              { icon: "user", value: "Profile", to: `/users/${userUtils.getUser().id}` },
+              /* "divider", */
+              { icon: "log-out", value: "Log out", onClick: () => { userUtils.logout(); }, to: '/login' },
+            ],
+          }}
+          notificationsTray={{
+            notificationsObjects: notificationsList,
+            unread: notificationsList.filter(notification => notification.unread === true).length > 0 ? true : false
+          }} />
+        <Site.Nav itemsObjects={navBarItems} />
+        {props.children}
+      </Page.Main>
+    </Page>
   );
 }
 
