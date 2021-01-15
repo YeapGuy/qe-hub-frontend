@@ -23,7 +23,7 @@ const checkEditPerm = (userToEditPerm) => {
   }
 }
 
-class Users extends React.Component {
+class AdminUsers extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -161,4 +161,4 @@ class Users extends React.Component {
   }
 }
 
-export default Users;
+export default AdminUsers;

@@ -16,7 +16,7 @@ import {
   Text
 } from 'tabler-react';
 
-class Admin extends React.Component {
+class AdminEvents extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -100,4 +100,4 @@ class Admin extends React.Component {
   }
 }
 
-export default Admin;
+export default AdminEvents;

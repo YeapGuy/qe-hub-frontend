@@ -17,7 +17,7 @@ import getFormattedDate from '../utils/getFormattedDate';
 
 import userUtils from '../services/userUtils';
 
-class Jobs extends React.Component {
+class Events extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -124,4 +124,4 @@ class Jobs extends React.Component {
   };
 }
 
-export default Jobs;
+export default Events;
