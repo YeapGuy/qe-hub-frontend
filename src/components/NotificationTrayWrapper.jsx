@@ -1,0 +1,45 @@
+import React from 'react';
+import { Notification, Loader } from 'tabler-react';
+import moment from 'moment';
+
+class NotificationTrayWrapper extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      notifications: [{ message: (<Loader />), unread: false }]
+    }
+  }
+
+  componentDidMount() {
+    fetch(`http://localhost:3001/notifications`, { credentials: 'include' })
+      .then(res => res.json())
+      .then(fetched => {
+        if (fetched.length > 0) {
+          const notificationsList = fetched.map((notification) => {
+            return {
+              avatarURL: notification.icon,
+              message: notification.title,
+              time: notification.description + " • " + moment(notification.time).fromNow(),
+              unread: notification.unread
+            }
+          })
+          console.log(notificationsList);
+          this.setState({ notifications: notificationsList })
+        }
+      })
+      .catch(err => {
+        console.error(err);
+      });
+  }
+
+  render() {
+    return (
+      <Notification.Tray
+        notificationsObjects={this.state.notifications}
+        unread={this.state.notifications.filter(notification => notification.unread === true).length > 0 ? true : false}
+      />
+    );
+  }
+}
+
+export default NotificationTrayWrapper;
