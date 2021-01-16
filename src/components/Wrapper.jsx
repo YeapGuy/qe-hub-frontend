@@ -1,6 +1,7 @@
 import React from 'react';
 import { NavLink, withRouter } from "react-router-dom";
-import { Site, Page } from "tabler-react";
+import { Site, Page, AccountDropdown, Container } from "tabler-react";
+import NotificationTrayWrapper from './NotificationTrayWrapper';
 
 import userUtils from '../services/userUtils';
 
@@ -64,33 +65,62 @@ if (user.permLevel === "admin" || user.permLevel === "superadmin") {
   })
 }
 
-const Wrapper = (props) => {
-  const notificationsList = [{ time: "You have no notifications.", unread: false }];
+class Wrapper extends React.Component {
+  constructor() {
+    super();
+    this.state = {
+      collapseMobileMenu: true
+    }
+  }
+
+  handleCollapseMobileMenu = () => {
+    this.setState(prevState => ({ collapseMobileMenu: !prevState.collapseMobileMenu }));
+  };
+
+  render() {
+    return (
+      <Page>
+        <Page.Main>
+          <Header onMenuToggleClick={this.handleCollapseMobileMenu} />
+          <Site.Nav itemsObjects={navBarItems} collapse={this.state.collapseMobileMenu} />
+          {this.props.children}
+        </Page.Main>
+      </Page>
+    );
+  }
+}
+
+const Header = (props) => {
   return (
-    <Page>
-      <Page.Main>
-        <Site.Header imageURL="/logo_square.png"
-          alt="Quality Express Logo"
-          href="/"
-          accountDropdown={{
-            avatarURL: user.avatarURL,
-            name: user.username,
-            description: user.role,
-            options: [
-              { icon: "user", value: "Profile", to: `/users/${userUtils.getUser().id}` },
-              /* "divider", */
-              { icon: "log-out", value: "Log out", onClick: () => { userUtils.logout(); }, to: '/login' },
-            ],
-          }}
-          notificationsTray={{
-            notificationsObjects: notificationsList,
-            unread: notificationsList.filter(notification => notification.unread === true).length > 0 ? true : false
-          }} />
-        <Site.Nav itemsObjects={navBarItems} />
-        {props.children}
-      </Page.Main>
-    </Page>
+    <div className="header py-4">
+      <Container>
+        <div className="d-flex">
+          <Site.Logo href="/" alt="Quality Express Logo" src="/logo_square.png" />
+          <div className="d-flex order-lg-2 ml-auto">
+            <NotificationTrayWrapper />
+            <AccountDropdown
+              avatarURL={user.avatarURL}
+              name={user.username}
+              description={user.role}
+              options={[
+                { icon: "user", value: "Profile", to: `/users/${userUtils.getUser().id}` },
+                /* "divider", */
+                { icon: "log-out", value: "Log out", onClick: () => { userUtils.logout(); }, to: '/login' },
+              ]}
+            />
+          </div>
+          <a
+            className="header-toggler d-lg-none ml-3 ml-lg-0"
+            onClick={props.onMenuToggleClick}
+          >
+            <span className="header-toggler-icon" />
+          </a>
+        </div>
+      </Container>
+    </div>
   );
 }
+
+// export default Header;
 
 export default Wrapper;
