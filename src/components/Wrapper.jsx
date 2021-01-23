@@ -109,6 +109,7 @@ const Header = (props) => {
               ]}
             />
           </div>
+          {/* eslint-disable-next-line */}
           <a
             className="header-toggler d-lg-none ml-3 ml-lg-0"
             onClick={props.onMenuToggleClick}
