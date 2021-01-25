@@ -34,6 +34,8 @@ class NotificationTrayWrapper extends React.Component {
             }
           })
           this.setState({ notifications: notificationsList })
+        } else {      
+          this.setState({ notifications: [{ time: "You have no notifications.", unread: false }] })
         }
       })
       .catch(err => {
