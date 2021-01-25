@@ -32,11 +32,23 @@ class NotificationTrayWrapper extends React.Component {
       });
   }
 
+  markAllAsRead = () => {
+    fetch(`http://localhost:3001/notifications/read`, { method: 'POST', credentials: 'include' })
+      .then(() => {
+        const notificationsList = this.state.notifications.map((notification) => ({ ...notification, unread: false }));
+        this.setState({ notifications: notificationsList })
+      })
+      .catch(err => {
+        console.error(err);
+      });
+  }
+
   render() {
     return (
       <Notification.Tray
         notificationsObjects={this.state.notifications}
         unread={this.state.notifications.filter(notification => notification.unread === true).length > 0 ? true : false}
+        markAllAsRead={this.markAllAsRead}
       />
     );
   }
