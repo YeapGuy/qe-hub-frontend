@@ -23,7 +23,6 @@ class NotificationTrayWrapper extends React.Component {
               unread: notification.unread
             }
           })
-          console.log(notificationsList);
           this.setState({ notifications: notificationsList })
         }
       })
