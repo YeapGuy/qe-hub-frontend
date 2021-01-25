@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink, withRouter } from "react-router-dom";
+import { NavLink, useLocation, withRouter } from "react-router-dom";
 import { Site, Page, AccountDropdown, Container } from "tabler-react";
 import NotificationTrayWrapper from './NotificationTrayWrapper';
 
@@ -91,13 +91,14 @@ class Wrapper extends React.Component {
 }
 
 const Header = (props) => {
+  const location = useLocation()
   return (
     <div className="header py-4">
       <Container>
         <div className="d-flex">
           <Site.Logo href="/" alt="Quality Express Logo" src="/logo_square.png" />
           <div className="d-flex order-lg-2 ml-auto">
-            <NotificationTrayWrapper />
+            <NotificationTrayWrapper location={location} />
             <AccountDropdown
               avatarURL={user.avatarURL}
               name={user.username}
