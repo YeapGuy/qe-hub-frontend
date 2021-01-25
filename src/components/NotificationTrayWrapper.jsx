@@ -11,6 +11,16 @@ class NotificationTrayWrapper extends React.Component {
   }
 
   componentDidMount() {
+    this.fetchNotifications();
+  }
+
+  componentDidUpdate(prevProps) {
+    if (this.props.location.pathname !== prevProps.location.pathname) {
+      this.fetchNotifications();
+    }
+  }
+
+  fetchNotifications() {
     fetch(`http://localhost:3001/notifications`, { credentials: 'include' })
       .then(res => res.json())
       .then(fetched => {
