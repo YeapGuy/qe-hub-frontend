@@ -227,10 +227,12 @@ class Home extends React.Component {
                     </Grid.Col>
                     <Grid.Col width={12} lg={6}>
                       <ProgressCard
-                        header="Driver count"
-                        content={stats.userCount}
-                        progressColor="red"
-                        progressWidth={stats.userCount / stats.nextGoal * 100}
+                        header={`Your progress to monthly required ${stats.minimumMonthlyDistance} km`}
+                        content={`${stats.user.distance.thisMonth} km`}
+                        progressColor={(stats.user.distance.thisMonth / stats.minimumMonthlyDistance * 100>= 100) ? "blue" :
+                        (stats.user.distance.thisMonth / stats.minimumMonthlyDistance * 100>= 80) ? "green" :
+                        (stats.user.distance.thisMonth / stats.minimumMonthlyDistance * 100>= 60) ? "yellow" : "red"}
+                        progressWidth={stats.user.distance.thisMonth / stats.minimumMonthlyDistance * 100}
                       />
                     </Grid.Col>
                   </Grid.Row>
