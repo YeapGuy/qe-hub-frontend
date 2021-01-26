@@ -11,6 +11,8 @@ import {
   StampCard,
   ProgressCard,
   Loader,
+  Header,
+  Text,
   colors
 } from 'tabler-react';
 
@@ -233,89 +235,111 @@ class Home extends React.Component {
                     </Grid.Col>
                   </Grid.Row>
                 </Grid.Col>
-                <Grid.Col width={12} lg={3}>
-                  <Card>
-                    <Card.Header>
-                      <Card.Title>Job types in the past 7 days</Card.Title>
-                    </Card.Header>
-                    <Card.Body>
-                      <C3Chart
-                        style={{ height: "12rem" }}
-                        data={{
-                          columns: [
-                            // each columns data
-                            ["data1", stats.company.charts.type.multiplayerPercentage],
-                            ["data2", stats.company.charts.type.singleplayerPercentage],
-                          ],
-                          type: "donut", // default type of chart
-                          colors: {
-                            data1: colors["green"],
-                            data2: colors["green-light"],
-                          },
-                          names: {
-                            // name of each serie
-                            data1: "Multiplayer",
-                            data2: "Singleplayer",
-                          },
-                        }}
-                        legend={{
-                          show: false, //hide legend
-                        }}
-                        padding={{
-                          bottom: 0,
-                          top: 0,
-                        }}
-                      />
-                    </Card.Body>
-                  </Card>
+                <Grid.Col width={12} lg={6}>
+                  <Grid.Row>
+                    <Grid.Col width={12} lg={6}>
+                      <Card>
+                        <Card.Body className="p-3 text-center">
+                          <Header className="m-0 mt-4">{"£" + stats.company.balance.toLocaleString()}</Header>
+                          <Text color="muted" className=" mb-4">
+                            in company bank
+                          </Text>
+                        </Card.Body>
+                      </Card>
+                    </Grid.Col>
+                    <Grid.Col width={12} lg={6}>
+                    <Card>
+                        <Card.Body className="p-3 text-center">
+                          <Header className="m-0 mt-4">{"£" + stats.user.balance.toLocaleString()}</Header>
+                          <Text color="muted" className=" mb-4">
+                            in your wallet
+                          </Text>
+                        </Card.Body>
+                      </Card>
+                    </Grid.Col>
+                    <Grid.Col width={12} lg={6}>
+                      <Card>
+                        <Card.Header>
+                          <Card.Title>Job types in the past 7 days</Card.Title>
+                        </Card.Header>
+                        <Card.Body>
+                          <C3Chart
+                            style={{ height: "12rem" }}
+                            data={{
+                              columns: [
+                                // each columns data
+                                ["data1", stats.company.charts.type.multiplayerPercentage],
+                                ["data2", stats.company.charts.type.singleplayerPercentage],
+                              ],
+                              type: "donut", // default type of chart
+                              colors: {
+                                data1: colors["green"],
+                                data2: colors["green-light"],
+                              },
+                              names: {
+                                // name of each serie
+                                data1: "Multiplayer",
+                                data2: "Singleplayer",
+                              },
+                            }}
+                            legend={{
+                              show: false, //hide legend
+                            }}
+                            padding={{
+                              bottom: 0,
+                              top: 0,
+                            }}
+                          />
+                        </Card.Body>
+                      </Card>
+                    </Grid.Col>
+                    <Grid.Col width={12} lg={6}>
+                      <Card>
+                        <Card.Header>
+                          <Card.Title>Job markets in the past 7 days</Card.Title>
+                        </Card.Header>
+                        <Card.Body>
+                          <C3Chart
+                            style={{ height: "12rem" }}
+                            data={{
+                              columns: [
+                                // each columns data
+                                ["data1", stats.company.charts.market.quickJobPercentage],
+                                ["data2", stats.company.charts.market.cargoMarketPercentage],
+                                ["data3", stats.company.charts.market.freightMarketPercentage],
+                                ["data4", stats.company.charts.market.externalMarketPercentage],
+                                ["data5", stats.company.charts.market.externalContractsPercentage],
+                              ],
+                              type: "pie", // default type of chart
+                              colors: {
+                                data1: colors["blue-lighter"],
+                                data2: colors["blue-light"],
+                                data3: colors["blue"],
+                                data4: colors["blue-dark"],
+                                data5: colors["blue-darker"],
+                              },
+                              names: {
+                                // name of each serie
+                                data1: "Quick Job",
+                                data2: "Cargo Market",
+                                data3: "Freight Market",
+                                data4: "External Market",
+                                data5: "External Contracts",
+                              },
+                            }}
+                            legend={{
+                              show: false, //hide legend
+                            }}
+                            padding={{
+                              bottom: 0,
+                              top: 0,
+                            }}
+                          />
+                        </Card.Body>
+                      </Card>
+                    </Grid.Col>
+                  </Grid.Row>
                 </Grid.Col>
-                <Grid.Col width={12} lg={3}>
-                  <Card>
-                    <Card.Header>
-                      <Card.Title>Job markets in the past 7 days</Card.Title>
-                    </Card.Header>
-                    <Card.Body>
-                      <C3Chart
-                        style={{ height: "12rem" }}
-                        data={{
-                          columns: [
-                            // each columns data
-                            ["data1", stats.company.charts.market.quickJobPercentage],
-                            ["data2", stats.company.charts.market.cargoMarketPercentage],
-                            ["data3", stats.company.charts.market.freightMarketPercentage],
-                            ["data4", stats.company.charts.market.externalMarketPercentage],
-                            ["data5", stats.company.charts.market.externalContractsPercentage],
-                          ],
-                          type: "pie", // default type of chart
-                          colors: {
-                            data1: colors["blue-lighter"],
-                            data2: colors["blue-light"],
-                            data3: colors["blue"],
-                            data4: colors["blue-dark"],
-                            data5: colors["blue-darker"],
-                          },
-                          names: {
-                            // name of each serie
-                            data1: "Quick Job",
-                            data2: "Cargo Market",
-                            data3: "Freight Market",
-                            data4: "External Market",
-                            data5: "External Contracts",
-                          },
-                        }}
-                        legend={{
-                          show: false, //hide legend
-                        }}
-                        padding={{
-                          bottom: 0,
-                          top: 0,
-                        }}
-                      />
-                    </Card.Body>
-                  </Card>
-                </Grid.Col>
-              </Grid.Row>
-              <Grid.Row cards>
               </Grid.Row>
             </>}
           </Page.Content>
