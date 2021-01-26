@@ -223,6 +223,14 @@ class Home extends React.Component {
                         footer={`${stats.user.distance.today} km today`}
                       />
                     </Grid.Col>
+                    <Grid.Col width={12} lg={6}>
+                      <ProgressCard
+                        header="Driver count"
+                        content={stats.userCount}
+                        progressColor="red"
+                        progressWidth={stats.userCount / stats.nextGoal * 100}
+                      />
+                    </Grid.Col>
                   </Grid.Row>
                 </Grid.Col>
                 <Grid.Col width={12} lg={3}>
@@ -308,14 +316,6 @@ class Home extends React.Component {
                 </Grid.Col>
               </Grid.Row>
               <Grid.Row cards>
-                <Grid.Col width={6} lg={3}>
-                  <ProgressCard
-                    header="Driver count"
-                    content={stats.userCount}
-                    progressColor="red"
-                    progressWidth={stats.userCount / stats.nextGoal * 100}
-                  />
-                </Grid.Col>
               </Grid.Row>
             </>}
           </Page.Content>
