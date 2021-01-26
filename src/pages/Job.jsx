@@ -90,6 +90,10 @@ class Job extends React.Component {
                   <h5>Game</h5>
                   <p>{this.state.job.game.toUpperCase()}</p>
                 </Grid.Col>
+                <Grid.Col width={12} md={6} lg={3}>
+                  <h5>Multiplayer Delivery</h5>
+                  <p>{this.state.job.isMultiplayer === true ? "Yes" : "No"}</p>
+                </Grid.Col>
               </Grid.Row>
             }
           </Page.Content>
