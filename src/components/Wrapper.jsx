@@ -96,7 +96,7 @@ const Header = (props) => {
     <div className="header py-4">
       <Container>
         <div className="d-flex">
-          <Site.Logo href="/" alt="Quality Express Logo" src="/logo_square.png" />
+          <Site.Logo href="/" alt="Quality Express Logo" src="/hub_logo.png" />
           <div className="d-flex order-lg-2 ml-auto">
             <NotificationTrayWrapper location={location} />
             <AccountDropdown
