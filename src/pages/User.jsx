@@ -107,6 +107,7 @@ class User extends React.Component {
                             <Header size={4} className="m-0">
                               Driver Tier
                             </Header>
+                            <Text.Small muted>{`${this.state.userData.totalDistance} km travelled`}</Text.Small>
                           </div>
                         </div>
                       </Card>
