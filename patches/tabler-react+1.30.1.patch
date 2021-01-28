@@ -1,48 +1,52 @@
 diff --git a/node_modules/tabler-react/dist/index.es.js b/node_modules/tabler-react/dist/index.es.js
-index 404c0dc..d6a3845 100755
+index 404c0dc..08182bb 100755
 --- a/node_modules/tabler-react/dist/index.es.js
 +++ b/node_modules/tabler-react/dist/index.es.js
-@@ -7486,7 +7486,8 @@ function FormInput(props) {
+@@ -7486,7 +7486,9 @@ function FormInput(props) {
        autoFocus = props.autoFocus,
        required = props.required,
        label = props.label,
 -      autoComplete = props.autoComplete;
 +      autoComplete = props.autoComplete,
-+      defaultValue = props.defaultValue;
++      defaultValue = props.defaultValue,
++      form = props.form;
  
    var type = props.type || "text";
  
-@@ -7528,7 +7529,8 @@ function FormInput(props) {
+@@ -7528,7 +7530,9 @@ function FormInput(props) {
      onCopy: onCopy,
      onCut: onCut,
      onPaste: onPaste,
 -    autoComplete: autoComplete
 +    autoComplete: autoComplete,
-+    defaultValue: defaultValue
++    defaultValue: defaultValue,
++    form: form
    };
  
    var contents = !icon ? createElement(
 diff --git a/node_modules/tabler-react/dist/index.js b/node_modules/tabler-react/dist/index.js
-index e35f0a2..d3fa549 100755
+index e35f0a2..af9ded3 100755
 --- a/node_modules/tabler-react/dist/index.js
 +++ b/node_modules/tabler-react/dist/index.js
-@@ -7492,7 +7492,8 @@ function FormInput(props) {
+@@ -7492,7 +7492,9 @@ function FormInput(props) {
        autoFocus = props.autoFocus,
        required = props.required,
        label = props.label,
 -      autoComplete = props.autoComplete;
 +      autoComplete = props.autoComplete,
-+      defaultValue = props.defaultValue;
++      defaultValue = props.defaultValue,
++      form = props.form;
  
    var type = props.type || "text";
  
-@@ -7534,7 +7535,8 @@ function FormInput(props) {
+@@ -7534,7 +7536,9 @@ function FormInput(props) {
      onCopy: onCopy,
      onCut: onCut,
      onPaste: onPaste,
 -    autoComplete: autoComplete
 +    autoComplete: autoComplete,
-+    defaultValue: defaultValue
++    defaultValue: defaultValue,
++    form: form
    };
  
    var contents = !icon ? React.createElement(
