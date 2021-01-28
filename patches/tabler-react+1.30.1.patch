@@ -1,0 +1,48 @@
+diff --git a/node_modules/tabler-react/dist/index.es.js b/node_modules/tabler-react/dist/index.es.js
+index 404c0dc..d6a3845 100755
+--- a/node_modules/tabler-react/dist/index.es.js
++++ b/node_modules/tabler-react/dist/index.es.js
+@@ -7486,7 +7486,8 @@ function FormInput(props) {
+       autoFocus = props.autoFocus,
+       required = props.required,
+       label = props.label,
+-      autoComplete = props.autoComplete;
++      autoComplete = props.autoComplete,
++      defaultValue = props.defaultValue;
+ 
+   var type = props.type || "text";
+ 
+@@ -7528,7 +7529,8 @@ function FormInput(props) {
+     onCopy: onCopy,
+     onCut: onCut,
+     onPaste: onPaste,
+-    autoComplete: autoComplete
++    autoComplete: autoComplete,
++    defaultValue: defaultValue
+   };
+ 
+   var contents = !icon ? createElement(
+diff --git a/node_modules/tabler-react/dist/index.js b/node_modules/tabler-react/dist/index.js
+index e35f0a2..ec61846 100755
+--- a/node_modules/tabler-react/dist/index.js
++++ b/node_modules/tabler-react/dist/index.js
+@@ -7492,7 +7492,8 @@ function FormInput(props) {
+       autoFocus = props.autoFocus,
+       required = props.required,
+       label = props.label,
+-      autoComplete = props.autoComplete;
++      autoComplete = props.autoComplete,
++      defaultValue = "123";
+ 
+   var type = props.type || "text";
+ 
+@@ -7534,7 +7535,8 @@ function FormInput(props) {
+     onCopy: onCopy,
+     onCut: onCut,
+     onPaste: onPaste,
+-    autoComplete: autoComplete
++    autoComplete: autoComplete,
++    defaultValue: defaultValue
+   };
+ 
+   var contents = !icon ? React.createElement(
