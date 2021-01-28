@@ -1,5 +1,5 @@
 diff --git a/node_modules/tabler-react/dist/index.es.js b/node_modules/tabler-react/dist/index.es.js
-index 404c0dc..08182bb 100755
+index 404c0dc..f22052a 100755
 --- a/node_modules/tabler-react/dist/index.es.js
 +++ b/node_modules/tabler-react/dist/index.es.js
 @@ -7486,7 +7486,9 @@ function FormInput(props) {
@@ -24,8 +24,28 @@ index 404c0dc..08182bb 100755
    };
  
    var contents = !icon ? createElement(
+@@ -8025,7 +8029,8 @@ function FormSelect(props) {
+       onPointerEnter = props.onPointerEnter,
+       onPointerLeave = props.onPointerLeave,
+       onClick = props.onClick,
+-      multiple = props.multiple;
++      multiple = props.multiple,
++      defaultValue = props.defaultValue;
+ 
+   var classes = classnames({
+     "form-control": true,
+@@ -8056,7 +8061,8 @@ function FormSelect(props) {
+         className: classes,
+         disabled: disabled,
+         readOnly: readOnly,
+-        multiple: multiple
++        multiple: multiple,
++        defaultValue: defaultValue
+       },
+       children
+     ),
 diff --git a/node_modules/tabler-react/dist/index.js b/node_modules/tabler-react/dist/index.js
-index e35f0a2..af9ded3 100755
+index e35f0a2..53533d6 100755
 --- a/node_modules/tabler-react/dist/index.js
 +++ b/node_modules/tabler-react/dist/index.js
 @@ -7492,7 +7492,9 @@ function FormInput(props) {
@@ -50,3 +70,23 @@ index e35f0a2..af9ded3 100755
    };
  
    var contents = !icon ? React.createElement(
+@@ -8031,7 +8035,8 @@ function FormSelect(props) {
+       onPointerEnter = props.onPointerEnter,
+       onPointerLeave = props.onPointerLeave,
+       onClick = props.onClick,
+-      multiple = props.multiple;
++      multiple = props.multiple,
++      defaultValue = props.defaultValue;
+ 
+   var classes = classnames({
+     "form-control": true,
+@@ -8062,7 +8067,8 @@ function FormSelect(props) {
+         className: classes,
+         disabled: disabled,
+         readOnly: readOnly,
+-        multiple: multiple
++        multiple: multiple,
++        defaultValue: defaultValue
+       },
+       children
+     ),
