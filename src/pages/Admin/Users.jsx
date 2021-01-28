@@ -29,7 +29,8 @@ class AdminUsers extends React.Component {
     this.state = {
       addedAlert: false,
       errorAlert: null,
-      users: []
+      users: [],
+      editMode: null
     }
   }
 
@@ -94,6 +95,36 @@ class AdminUsers extends React.Component {
     }
   }
 
+  handleEdit = async (e) => {
+    e.preventDefault();
+    const { ID, discordID, permLevel, roles } = e.target;
+    const rolesParsed = roles.value.split(",").map(role => role.trim());
+    const editedData = {
+      discordID: discordID.value,
+      permLevel: permLevel.value,
+      roles: rolesParsed
+    }
+    try {
+      const res = await fetch(`http://localhost:3001/users/${ID.value}`, {
+        method: 'PUT',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(editedData)
+      });
+      if (res.status !== 200) {
+        this.setState({ errorAlert: `Error ${res.status}: ${res.statusText}` });
+        window.scrollTo(0, 0);
+      } else {
+        this.setState({ editMode: null });
+        this.fetchUsers();
+      }
+    } catch (err) {
+      console.error(err);
+      this.setState({ errorAlert: err.toString() });
+      window.scrollTo(0, 0);
+    }
+  }
+
   render() {
     return (
       <Wrapper>
@@ -122,37 +153,71 @@ class AdminUsers extends React.Component {
               </Card.Footer>
             </Form>
           </Card>
-
           <Card>
             <Card.Header>
               <Card.Title>Drivers List</Card.Title>
             </Card.Header>
             <Card.Body>
-              <Table highlightRowOnHover>
-                <Table.Header>
-                  <tr>
-                    <Table.ColHeader>Discord ID</Table.ColHeader>
-                    <Table.ColHeader>Username</Table.ColHeader>
-                    <Table.ColHeader>Permission Level</Table.ColHeader>
-                    <Table.ColHeader>Role</Table.ColHeader>
-                  </tr>
-                </Table.Header>
-                <Table.Body>
-                  {
-                    this.state.users.map(user => {
-                      return <Table.Row key={user._id}>
-                        <Table.Col>{user.discordID}</Table.Col>
-                        <Table.Col>{user.username}</Table.Col>
-                        <Table.Col>{user.permLevel}</Table.Col>
-                        <Table.Col>{user.role}</Table.Col>
-                        <Table.Col>
-                          {checkEditPerm(user.permLevel) && <ConfirmButton color="danger" size="sm" icon="trash-2" className="ml-1" action={() => this.onUserRemove(user._id)} />}
-                        </Table.Col>
-                      </Table.Row>
-                    })
-                  }
-                </Table.Body>
-              </Table>
+              <ConditionalWrapper condition={this.editMode !== null} wrapper={children => <Form onSubmit={this.handleEdit}>{children}</Form>}>
+                <Table highlightRowOnHover>
+                  <Table.Header>
+                    <tr>
+                      <Table.ColHeader>Discord ID</Table.ColHeader>
+                      <Table.ColHeader>Username</Table.ColHeader>
+                      <Table.ColHeader>Permission Level</Table.ColHeader>
+                      <Table.ColHeader>Roles</Table.ColHeader>
+                    </tr>
+                  </Table.Header>
+                  <Table.Body>
+                    {
+                      this.state.users.map(user => {
+                        if (this.state.editMode === user._id) {
+                          return (
+                            <Table.Row key={user._id}>
+                              <Table.Col><input type="hidden" name="ID" value={user._id} /><Form.Input required form="editUserForm" name="discordID" defaultValue={user.discordID} /></Table.Col>
+                              <Table.Col><Form.Input readOnly name="username" defaultValue={user.username} /></Table.Col>
+                              <Table.Col><Form.Select name="permLevel" defaultValue={user.permLevel}>
+                                <option value="driver">Driver</option>
+                                {checkEditPerm("HR") && <option value="eventM">Event Manager</option>}
+                                {checkEditPerm("HR") && <option value="HR">Human Resources</option>}
+                                {checkEditPerm("admin") && <option value="admin">Administrator</option>}
+                              </Form.Select></Table.Col>
+                              <Table.Col><Form.Input required name="roles" defaultValue={user.roles.join(", ")} /></Table.Col>
+                              <Table.Col>
+                                {checkEditPerm(user.permLevel) && <Button color="primary" size="sm" icon="save" className="ml-1" type="submit" />}
+                                {<Button color="secondary" size="sm" icon="x" className="ml-1" onClick={() => this.setState({ editMode: null })} />}
+                              </Table.Col>
+
+                            </Table.Row>
+                          );
+                        } else {
+                          return (
+                            <Table.Row key={user._id}>
+                              <Table.Col>{user.discordID}</Table.Col>
+                              <Table.Col>{user.username}</Table.Col>
+                              <Table.Col>{
+                                {
+                                  'driver': "Driver",
+                                  'eventM': "Event Manager",
+                                  'HR': "Human Resources",
+                                  'admin': "Administrator",
+                                  'superadmin': "Administrator"
+                                }[user.permLevel]
+                              }</Table.Col>
+                              <Table.Col>{user.roles.join(", ")}</Table.Col>
+                              <Table.Col>
+                                {checkEditPerm(user.permLevel) && <Button type="button" color="primary" size="sm" icon="edit-2" className="ml-1" onClick={(e) => { e.preventDefault(); this.setState({ editMode: user._id }); }} />}
+                                {checkEditPerm(user.permLevel) && <ConfirmButton color="danger" size="sm" icon="trash-2" className="ml-1" action={() => this.onUserRemove(user._id)} />}
+                                {user.username && <Button color="secondary" size="sm" icon="eye" className="ml-1" RootComponent="a" href={`/users/${user._id}`} />}
+                              </Table.Col>
+                            </Table.Row>
+                          );
+                        }
+                      })
+                    }
+                  </Table.Body>
+                </Table>
+              </ConditionalWrapper>
             </Card.Body>
           </Card>
         </Page.Content>
@@ -160,5 +225,7 @@ class AdminUsers extends React.Component {
     );
   }
 }
+
+const ConditionalWrapper = ({ condition, wrapper, children }) => condition ? wrapper(children) : children;
 
 export default AdminUsers;
