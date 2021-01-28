@@ -91,9 +91,8 @@ class User extends React.Component {
                         <Card.Body className="text-center">
                           <img className="card-profile-img" alt="Avatar" src={`https://cdn.discordapp.com/avatars/${this.state.userData.discordID}/${this.state.userData.avatarHash}.png?size=256`} />
                           <h3 className="mb-0">{this.state.userData.username}</h3>
-                          <Text.Small>{`#${this.state.userData.discriminator}`}</Text.Small>
-                          <br />
-                          <Tag round className="mt-1">{this.state.userData.role}</Tag>
+                          <Text.Small className="mb-2 d-block">{`#${this.state.userData.discriminator}`}</Text.Small>
+                          {this.state.userData.roles.map(role => (<Tag round className="m-1">{role}</Tag>))}
                           {this.state.userData.bio && <p className="mt-2">{this.state.userData.bio}</p>}
                         </Card.Body>
                       </Card>
