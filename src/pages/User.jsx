@@ -8,6 +8,8 @@ import {
   Page,
   Container,
   Card,
+  Stamp,
+  Header,
   Form,
   Text,
   Table,
@@ -92,11 +94,21 @@ class User extends React.Component {
                           <img className="card-profile-img" alt="Avatar" src={`https://cdn.discordapp.com/avatars/${this.state.userData.discordID}/${this.state.userData.avatarHash}.png?size=256`} />
                           <h3 className="mb-0">{this.state.userData.username}</h3>
                           <Text.Small className="mb-2 d-block">{`#${this.state.userData.discriminator}`}</Text.Small>
-                          <Tag.List>
+                          {this.state.userData.roles.length > 0 && <Tag.List>
                             {this.state.userData.roles.map(role => (<Tag round>{role}</Tag>))}
-                          </Tag.List>
+                          </Tag.List>}
                           {this.state.userData.bio && <p className="mt-2">{this.state.userData.bio}</p>}
                         </Card.Body>
+                      </Card>
+                      <Card className="p-3">
+                        <div className="d-flex align-items-center">
+                          <Stamp className="mr-3" color="primary">{this.state.userData.tier}</Stamp>
+                          <div>
+                            <Header size={4} className="m-0">
+                              Driver Tier
+                            </Header>
+                          </div>
+                        </div>
                       </Card>
                       {this.props.match.params.id === user.id &&
                         <Card>
