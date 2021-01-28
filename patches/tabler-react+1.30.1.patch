@@ -23,7 +23,7 @@ index 404c0dc..d6a3845 100755
  
    var contents = !icon ? createElement(
 diff --git a/node_modules/tabler-react/dist/index.js b/node_modules/tabler-react/dist/index.js
-index e35f0a2..ec61846 100755
+index e35f0a2..d3fa549 100755
 --- a/node_modules/tabler-react/dist/index.js
 +++ b/node_modules/tabler-react/dist/index.js
 @@ -7492,7 +7492,8 @@ function FormInput(props) {
@@ -32,7 +32,7 @@ index e35f0a2..ec61846 100755
        label = props.label,
 -      autoComplete = props.autoComplete;
 +      autoComplete = props.autoComplete,
-+      defaultValue = "123";
++      defaultValue = props.defaultValue;
  
    var type = props.type || "text";
  
