@@ -143,6 +143,7 @@ class AdminUsers extends React.Component {
                 <Form.Group label="Permission Level">
                   <Form.Select name="permLevel">
                     <option value="driver">Driver</option>
+                    {checkEditPerm("examiner") && <option value="examiner">Driving Skill Examiner</option>}
                     {checkEditPerm("HR") && <option value="eventM">Event Manager</option>}
                     {checkEditPerm("HR") && <option value="HR">Human Resources</option>}
                     {checkEditPerm("admin") && <option value="admin">Administrator</option>}
@@ -180,6 +181,7 @@ class AdminUsers extends React.Component {
                               <Table.Col><Form.Input readOnly name="username" defaultValue={user.username} /></Table.Col>
                               <Table.Col><Form.Select name="permLevel" defaultValue={user.permLevel}>
                                 <option value="driver">Driver</option>
+                                {checkEditPerm("examiner") && <option value="examiner">Driving Skill Examiner</option>}
                                 {checkEditPerm("HR") && <option value="eventM">Event Manager</option>}
                                 {checkEditPerm("HR") && <option value="HR">Human Resources</option>}
                                 {checkEditPerm("admin") && <option value="admin">Administrator</option>}
@@ -200,6 +202,7 @@ class AdminUsers extends React.Component {
                               <Table.Col>{
                                 {
                                   'driver': "Driver",
+                                  'examiner': "Driving Skill Examiner",
                                   'eventM': "Event Manager",
                                   'HR': "Human Resources",
                                   'admin': "Administrator",
