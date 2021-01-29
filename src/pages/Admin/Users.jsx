@@ -99,7 +99,6 @@ class AdminUsers extends React.Component {
   handleEdit = async (e) => {
     e.preventDefault();
     const { ID, discordID, permLevel, roles } = e.target;
-    console.info(e.target)
     const rolesParsed = roles.value.split(",").map(role => role.trim()).filter(Boolean);
     const editedData = {
       discordID: discordID.value,
