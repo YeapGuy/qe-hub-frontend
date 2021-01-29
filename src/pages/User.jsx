@@ -100,7 +100,7 @@ class User extends React.Component {
                           {this.state.userData.bio && <p className="mt-2">{this.state.userData.bio}</p>}
                         </Card.Body>
                       </Card>
-                      <Card className="p-3">
+                      {this.state.userData.tier && <Card className="p-3">
                         <div className="d-flex align-items-center">
                           <Stamp className="mr-3" color="primary">{this.state.userData.tier}</Stamp>
                           <div>
@@ -110,7 +110,7 @@ class User extends React.Component {
                             <Text.Small muted>{`${this.state.userData.totalDistance} km travelled`}</Text.Small>
                           </div>
                         </div>
-                      </Card>
+                      </Card>}
                       {this.props.match.params.id === user.id &&
                         <Card>
                           <Card.Header>
