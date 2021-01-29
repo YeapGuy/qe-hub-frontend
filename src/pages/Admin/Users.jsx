@@ -70,11 +70,12 @@ class AdminUsers extends React.Component {
 
   handleSubmit = async (e) => {
     e.preventDefault();
-    const { discordID, permLevel, role } = e.target;
+    const { discordID, permLevel, roles } = e.target;
+    const rolesParsed = roles.value.split(",").map(role => role.trim());
     const newUser = {
       discordID: discordID.value,
       permLevel: permLevel.value,
-      role: role.value
+      roles: rolesParsed
     }
     try {
       const res = await fetch(`http://localhost:3001/users`, {
@@ -146,7 +147,7 @@ class AdminUsers extends React.Component {
                     {checkEditPerm("admin") && <option value="admin">Administrator</option>}
                   </Form.Select>
                 </Form.Group>
-                <Form.Input required name="role" label="Role" placeholder="The user's position in the company" />
+                <Form.Input required name="roles" label="Roles" placeholder="The user's position(s) in the company. Separate with comma (Owner, CEO)" />
               </Card.Body>
               <Card.Footer className="text-right">
                 <Button color="primary" icon="plus" type="submit">Add</Button>
