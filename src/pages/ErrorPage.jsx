@@ -6,7 +6,6 @@ import {
   Error403Page,
   Error404Page, 
   Error500Page,
-  Error503Page,
   DefaultErrorPage
 } from 'tabler-react';
 
