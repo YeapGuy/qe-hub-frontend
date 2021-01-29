@@ -149,7 +149,7 @@ class AdminUsers extends React.Component {
                     {checkEditPerm("admin") && <option value="admin">Administrator</option>}
                   </Form.Select>
                 </Form.Group>
-                <Form.Input required name="roles" label="Roles" placeholder={`The user's position(s) in the company. Separate with comma (e.g. "Owner, CEO")`} />
+                <Form.Input required name="roles" label="Roles" placeholder={`The user's position(s) in the company, separated by commas (e.g. Owner, CEO)`} />
               </Card.Body>
               <Card.Footer className="text-right">
                 <Button color="primary" icon="plus" type="submit">Add</Button>
