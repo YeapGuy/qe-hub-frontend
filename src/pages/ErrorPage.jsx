@@ -23,7 +23,7 @@ const ErrorPage = (props) => {
     case 500:
       return <Error500Page/>;
     case 503:
-      return <Error503Page/>;
+      return <DefaultErrorPage details="Please try again later." title="Maintenance Mode" subtitle="The hub is currently unavailable." />;;
     default:
       return <DefaultErrorPage action="Go back" details={props.err} title="Oops!" subtitle="Something's gone wrong. Here's the details:" />;
   }

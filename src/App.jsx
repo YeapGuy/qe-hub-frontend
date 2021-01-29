@@ -70,14 +70,15 @@ const App = () => {
 }
 
 const PrivateRoute = ({ children, requiredPerms, ...rest }) => {
+  const isLoggedIn = userUtils.isLoggedIn();
   return (
     <Route
       {...rest}
       render={({ match, location, history }) =>
-        userUtils.isLoggedIn() ?
+        isLoggedIn === true ?
           userUtils.checkPerm(requiredPerms) ? (React.cloneElement(children, { match, location, history })) : (
             <ErrorPage err={403} />
-          ) : (
+          ) : isLoggedIn === "maintenance" ? (<ErrorPage err={503} />) : (
             <Redirect
               to={{
                 pathname: "/login",

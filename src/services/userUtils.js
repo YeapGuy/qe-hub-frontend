@@ -9,7 +9,10 @@ class UserUtils {
 
   isLoggedIn() {
     if (!document.cookie.includes('access_token')) {
-      this.refreshToken();
+      const refreshResult = this.refreshToken();
+      if (refreshResult.status === 503) {
+        return "maintenance";
+      }
     }
     if (document.cookie.includes('access_token')) {
       try {
@@ -24,7 +27,7 @@ class UserUtils {
   }
 
   refreshToken() {
-    sync_fetch('http://localhost:3001/auth/refresh-token', { credentials: 'include' });
+    return sync_fetch('http://localhost:3001/auth/refresh-token', { credentials: 'include' });
   }
 
   getUser() {
