@@ -10,6 +10,7 @@ import Event from './pages/Event';
 import User from './pages/User';
 import Tracker from './pages/Tracker';
 import Admin from './pages/Admin/Admin'
+import AdminApplyPage from './pages/Admin/ApplyPage';
 import AdminUsers from './pages/Admin/Users'
 import AdminEvents from './pages/Admin/Events'
 import ErrorPage from './pages/ErrorPage';
@@ -53,6 +54,10 @@ const App = () => {
 
         <PrivateRoute requiredPerms={["admin", "superadmin"]} exact path="/admin">
           <Admin />
+        </PrivateRoute>
+
+        <PrivateRoute requiredPerms={["admin", "superadmin"]} exact path="/admin/applicationform">
+          <AdminApplyPage />
         </PrivateRoute>
 
         <PrivateRoute requiredPerms={["HR", "admin", "superadmin"]} exact path="/admin/users">
