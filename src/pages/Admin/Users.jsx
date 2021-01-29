@@ -206,9 +206,9 @@ class AdminUsers extends React.Component {
                               }</Table.Col>
                               <Table.Col>{user.roles.join(", ")}</Table.Col>
                               <Table.Col>
+                                {user.username && <Button color="secondary" size="sm" icon="eye" className="ml-1" RootComponent="a" href={`/users/${user._id}`} />}
                                 {checkEditPerm(user.permLevel) && <Button type="button" color="primary" size="sm" icon="edit-2" className="ml-1" onClick={(e) => { e.preventDefault(); this.setState({ editMode: user._id }); }} />}
                                 {checkEditPerm(user.permLevel) && <ConfirmButton color="danger" size="sm" icon="trash-2" className="ml-1" action={() => this.onUserRemove(user._id)} />}
-                                {user.username && <Button color="secondary" size="sm" icon="eye" className="ml-1" RootComponent="a" href={`/users/${user._id}`} />}
                               </Table.Col>
                             </Table.Row>
                           );
