@@ -51,7 +51,7 @@ class UserUtils {
     }
   }
 
-  permissionList = ["driver", "eventM", "HR", "admin", "superadmin"];
+  permissionList = ["driver", "examiner", "eventM", "HR", "admin", "superadmin"];
 }
 
 export default new UserUtils();
