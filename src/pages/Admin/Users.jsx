@@ -71,7 +71,7 @@ class AdminUsers extends React.Component {
   handleSubmit = async (e) => {
     e.preventDefault();
     const { discordID, permLevel, roles } = e.target;
-    const rolesParsed = roles.value.split(",").map(role => role.trim());
+    const rolesParsed = roles.value.split(",").map(role => role.trim()).filter(Boolean);
     const newUser = {
       discordID: discordID.value,
       permLevel: permLevel.value,
@@ -100,7 +100,7 @@ class AdminUsers extends React.Component {
     e.preventDefault();
     const { ID, discordID, permLevel, roles } = e.target;
     console.info(e.target)
-    const rolesParsed = roles.value.split(",").map(role => role.trim());
+    const rolesParsed = roles.value.split(",").map(role => role.trim()).filter(Boolean);
     const editedData = {
       discordID: discordID.value,
       permLevel: permLevel.value,
