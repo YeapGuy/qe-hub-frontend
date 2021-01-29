@@ -99,6 +99,7 @@ class AdminUsers extends React.Component {
   handleEdit = async (e) => {
     e.preventDefault();
     const { ID, discordID, permLevel, roles } = e.target;
+    console.info(e.target)
     const rolesParsed = roles.value.split(",").map(role => role.trim());
     const editedData = {
       discordID: discordID.value,
@@ -175,7 +176,7 @@ class AdminUsers extends React.Component {
                         if (this.state.editMode === user._id) {
                           return (
                             <Table.Row key={user._id}>
-                              <Table.Col><input type="hidden" name="ID" value={user._id} /><Form.Input required form="editUserForm" name="discordID" defaultValue={user.discordID} /></Table.Col>
+                              <Table.Col><input type="hidden" name="ID" value={user._id} /><Form.Input required name="discordID" defaultValue={user.discordID} /></Table.Col>
                               <Table.Col><Form.Input readOnly name="username" defaultValue={user.username} /></Table.Col>
                               <Table.Col><Form.Select name="permLevel" defaultValue={user.permLevel}>
                                 <option value="driver">Driver</option>
