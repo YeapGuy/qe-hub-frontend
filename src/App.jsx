@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Switch, Route, Redirect } from "react-router-dom";
 import Login from './pages/Login';
+import ApplyPage from './pages/ApplyPage';
 import Home from './pages/Home';
 import Jobs from './pages/Jobs';
 import Job from './pages/Job';
@@ -19,7 +20,8 @@ const App = () => {
   return (
     <Router>
       <Switch>
-        <Route path="/login" component={Login} />
+        <Route exact path="/login" component={Login} />
+        <Route exact path="/apply" component={ApplyPage} />
 
         <PrivateRoute requiredPerms={["driver", "examiner", "eventM", "HR", "admin", "superadmin"]} exact path="/">
           <Home />
