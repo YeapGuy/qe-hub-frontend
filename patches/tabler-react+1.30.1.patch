@@ -1,5 +1,5 @@
 diff --git a/node_modules/tabler-react/dist/index.es.js b/node_modules/tabler-react/dist/index.es.js
-index 404c0dc..009fa5a 100755
+index 404c0dc..b9fa41b 100755
 --- a/node_modules/tabler-react/dist/index.es.js
 +++ b/node_modules/tabler-react/dist/index.es.js
 @@ -7486,7 +7486,9 @@ function FormInput(props) {
@@ -44,7 +44,27 @@ index 404c0dc..009fa5a 100755
        },
        children
      ),
-@@ -12044,7 +12050,7 @@ function DefaultErrorPage(props) {
+@@ -8209,7 +8215,8 @@ function FormRadio(_ref) {
+       onBlur = _ref.onBlur,
+       onFocus = _ref.onFocus,
+       onClick = _ref.onClick,
+-      isInline = _ref.isInline;
++      isInline = _ref.isInline,
++      required = _ref.required;
+ 
+   var classes = classnames("custom-control custom-radio", { "custom-control-inline": isInline }, className);
+ 
+@@ -8232,7 +8239,8 @@ function FormRadio(_ref) {
+     className: classes,
+     disabled: disabled,
+     readOnly: readOnly,
+-    onChange: onChange
++    onChange: onChange,
++    required: required
+   }));
+ 
+   return label ? createElement(
+@@ -12044,7 +12052,7 @@ function DefaultErrorPage(props) {
        subtitle = _props$subtitle === undefined ? "Sorry an unkown error occurred" : _props$subtitle,
        details = props.details,
        _props$action = props.action,
@@ -53,7 +73,7 @@ index 404c0dc..009fa5a 100755
  
    return createElement(
      Page,
-@@ -12067,7 +12073,7 @@ function DefaultErrorPage(props) {
+@@ -12067,7 +12075,7 @@ function DefaultErrorPage(props) {
          { className: "text-muted font-weight-normal mb-7" },
          details
        ),
@@ -63,7 +83,7 @@ index 404c0dc..009fa5a 100755
          { onClick: _onBackClick, className: "btn-primary" },
          createElement(Icon, { className: "mr-2", name: "arrow-left" }),
 diff --git a/node_modules/tabler-react/dist/index.js b/node_modules/tabler-react/dist/index.js
-index e35f0a2..705dfbc 100755
+index e35f0a2..7aea477 100755
 --- a/node_modules/tabler-react/dist/index.js
 +++ b/node_modules/tabler-react/dist/index.js
 @@ -7492,7 +7492,9 @@ function FormInput(props) {
@@ -108,7 +128,27 @@ index e35f0a2..705dfbc 100755
        },
        children
      ),
-@@ -12050,7 +12056,7 @@ function DefaultErrorPage(props) {
+@@ -8215,7 +8221,8 @@ function FormRadio(_ref) {
+       onBlur = _ref.onBlur,
+       onFocus = _ref.onFocus,
+       onClick = _ref.onClick,
+-      isInline = _ref.isInline;
++      isInline = _ref.isInline,
++      required = _ref.required;
+ 
+   var classes = classnames("custom-control custom-radio", { "custom-control-inline": isInline }, className);
+ 
+@@ -8238,7 +8245,8 @@ function FormRadio(_ref) {
+     className: classes,
+     disabled: disabled,
+     readOnly: readOnly,
+-    onChange: onChange
++    onChange: onChange,
++    required: required
+   }));
+ 
+   return label ? React.createElement(
+@@ -12050,7 +12058,7 @@ function DefaultErrorPage(props) {
        subtitle = _props$subtitle === undefined ? "Sorry an unkown error occurred" : _props$subtitle,
        details = props.details,
        _props$action = props.action,
@@ -117,7 +157,7 @@ index e35f0a2..705dfbc 100755
  
    return React.createElement(
      Page,
-@@ -12073,7 +12079,7 @@ function DefaultErrorPage(props) {
+@@ -12073,7 +12081,7 @@ function DefaultErrorPage(props) {
          { className: "text-muted font-weight-normal mb-7" },
          details
        ),
