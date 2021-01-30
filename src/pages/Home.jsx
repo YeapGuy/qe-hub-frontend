@@ -51,7 +51,7 @@ class Home extends React.Component {
       return (
         <Wrapper>
           <Page.Content title="Dashboard">
-            {this.state.loading ? <Loader /> : <>
+            {this.state.loading ? <Loader /> : <Text>Not enough data to create a dashboard. Go download the tracker and do jobs!</Text>/* <>
               <Grid.Row cards>
                 <Grid.Col width={12} lg={6}>
                   <Grid.Row cards>
@@ -343,7 +343,7 @@ class Home extends React.Component {
                   </Grid.Row>
                 </Grid.Col>
               </Grid.Row>
-            </>}
+            </> }*/}
           </Page.Content>
         </Wrapper>
       );
