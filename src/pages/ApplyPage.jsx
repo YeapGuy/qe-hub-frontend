@@ -4,15 +4,20 @@ import {
   Card,
   Button,
   Loader,
-  Text
+  Text,
+  Alert
 } from "tabler-react";
 import ErrorPage from './ErrorPage';
+
+import cookies from "cookie-reader";
 
 class ApplyPage extends React.Component {
   constructor() {
     super();
     this.state = {
       questions: null,
+      error: null,
+      noTokenAlert: false,
       loading: true
     }
   }
@@ -30,6 +35,42 @@ class ApplyPage extends React.Component {
       console.error(err);
       this.setState({ error: err.toString() });
     }
+  }
+
+  handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!document.cookie.includes('application_token')) {
+      return this.setState({ noTokenAlert: true });
+    }
+
+    const application = {
+      token: cookies.getItem('application_token'),
+      questionsAnswers: {}
+    }
+
+    const applicationFormData = new FormData(e.target);
+    for (let [question, answer] of applicationFormData.entries()) {
+      application.questionsAnswers[question] = answer;
+    }
+    console.log(application)
+    return
+    /*try {
+      const res = await fetch(`http://localhost:3001/users`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(application)
+      });
+      if (res.status !== 201) {
+        this.setState({ errorAlert: `Error ${res.status}: ${res.statusText}` });
+      } else {
+        this.setState({ addedAlert: true })
+        this.fetchUsers();
+      }
+    } catch (err) {
+      console.error(err);
+      this.setState({ errorAlert: err.toString() });
+    }*/
   }
 
   render() {
@@ -51,26 +92,31 @@ class ApplyPage extends React.Component {
                   <div className="text-center mb-6">
                     <img className="h-8" alt="logo" src="/logo_square.png" />
                   </div>
-                  <Form className="card">
+                  {this.state.noTokenAlert &&
+                    <Alert icon="alert-triangle" type="danger" isDismissible onDismissClick={() => this.setState({ noTokenAlert: false })}>
+                      Your sign in expired. Please <a className="alert-link" href="/login" target="_blank" onClick={() => setTimeout(() => {this.setState({ noTokenAlert: false })}, 8000)}>log in again on a new tab</a>, then return here and try again.
+                    </Alert>}
+                  <Form className="card" onSubmit={this.handleSubmit}>
                     <Card.Body className="p-6">
                       <Card.Title className="text-center">Apply for Quality Express</Card.Title>
-                      {this.state.questions.map((question) => {
+                      {this.state.questions.map((question, index) => {
                         switch (question.type) {
                           case 'text':
                             return (
-                              <Form.Group label={question.question}>
+                              <Form.Group label={question.question} key={index}>
                                 <Form.Input required name={question.question} placeholder="Your answer" />
                                 {question.description && <Text.Small>{question.description}</Text.Small>}
                               </Form.Group>
                             );
                           case 'boolean':
                             return (
-                              <Form.Group label={question.question}>
+                              <Form.Group label={question.question} key={index}>
                                 <Form.Radio
                                   isInline
                                   label="Yes"
                                   name={question.question}
                                   value="Yes"
+                                  required
                                 />
                                 <Form.Radio
                                   isInline
@@ -83,20 +129,17 @@ class ApplyPage extends React.Component {
                             );
                           case 'select':
                             return (
-                              <Form.Group label={question.question}>
+                              <Form.Group label={question.question} key={index}>
                                 <Form.Select name={question.question}>
-                                  {question.options.map(option => <option value={option}>{option}</option>)}
+                                  {question.options.map(option => <option value={option} key={option}>{option}</option>)}
                                 </Form.Select>
                                 {question.description && <Text.Small>{question.description}</Text.Small>}
                               </Form.Group>
                             );
                           default:
-                            return <></>
+                            return <p key={index}>Invalid question type, please report this.</p>
                         }
                       })}
-                      {/* <Form.Input required name="discordID" label="Discord ID" placeholder="Discord account ID of the new user" />
-                      
-                      <Form.Input required name="roles" label="Roles" placeholder={`The user's position(s) in the company. Separate with comma (e.g. "Owner, CEO")`} /> */}
                       <Form.Footer>
                         <Button color="blue" block type="submit">Apply</Button>
                       </Form.Footer>
