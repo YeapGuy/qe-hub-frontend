@@ -22,7 +22,10 @@ const App = () => {
     <Router>
       <Switch>
         <Route exact path="/login" component={Login} />
-        <Route exact path="/apply" component={ApplyPage} />
+        {/* <Route exact path="/apply" component={ApplyPage} /> */}
+        <Route exact path="/apply">
+          <h1>You don't have an account yet. Please read the entire announcement in Discord. Thank you.</h1>
+        </Route>
 
         <PrivateRoute requiredPerms={["driver", "examiner", "eventM", "HR", "admin", "superadmin"]} exact path="/">
           <Home />
