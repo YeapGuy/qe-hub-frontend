@@ -5,11 +5,15 @@ import {
   Button,
   Loader,
   Text,
-  Alert
+  Alert,
+  Icon,
+  Header,
+  Page,
+  Container
 } from "tabler-react";
 import ErrorPage from './ErrorPage';
 
-import cookies from "cookie-reader";
+import { Redirect } from 'react-router-dom';
 
 class ApplyPage extends React.Component {
   constructor() {
@@ -17,6 +21,8 @@ class ApplyPage extends React.Component {
     this.state = {
       questions: null,
       error: null,
+      errorAlert: null,
+      successPage: false,
       noTokenAlert: false,
       loading: true
     }
@@ -39,48 +45,60 @@ class ApplyPage extends React.Component {
 
   handleSubmit = async (e) => {
     e.preventDefault();
-    /*if (!document.cookie.includes('application_token')) {
+    if (!document.cookie.includes('application_token')) {
       return this.setState({ noTokenAlert: true });
-    }*/
+    }
 
     const application = {
-      token: cookies.getItem('application_token'),
       questionsAnswers: {}
     }
-    
+
     const applicationFormData = new FormData(e.target);
     for (let [question, answer] of applicationFormData.entries()) {
       application.questionsAnswers[question] = answer;
     }
     console.log(application)
-    return
-    /*try {
-      const res = await fetch(`http://localhost:3001/users`, {
+    try {
+      const res = await fetch(`http://localhost:3001/applications`, {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(application)
       });
       if (res.status !== 201) {
-        this.setState({ errorAlert: `Error ${res.status}: ${res.statusText}` });
+        this.setState({ errorAlert: `Error ${res.status}: ${res.statusText}. Do not close this page, your application was probably not submitted!` });
       } else {
-        this.setState({ addedAlert: true })
-        this.fetchUsers();
+        this.setState({ successPage: true })
       }
     } catch (err) {
       console.error(err);
       this.setState({ errorAlert: err.toString() });
-    }*/
+    }
   }
 
   render() {
-    if (this.state.error) {
+    if (!document.cookie.includes('application_token')) {
+      return <Redirect to="/login" />
+    } else if (this.state.error) {
       return <ErrorPage err={this.state.error} />
     } else if (this.state.loading === true) {
       return (
         <div className="page">
           <Loader className="col mx-auto" />
         </div>
+      );
+    } else if (this.state.successPage === true) {
+      return (
+        <Page className="text-center">
+          <Container>
+            <i class="fe fe-check-circle" style={{fontSize: "100px"}}/>
+            <Header.H1 className="display-1 text-muted mb-2 mt-1">Done!</Header.H1>
+            <Header.H3>
+            Your application was successfully submitted.
+            </Header.H3>
+            <Header.H4 className="text-muted font-weight-normal">You can sit back and relax now.</Header.H4>
+          </Container>
+        </Page>
       );
     } else {
       return (
@@ -94,8 +112,9 @@ class ApplyPage extends React.Component {
                   </div>
                   {this.state.noTokenAlert &&
                     <Alert icon="alert-triangle" type="danger" isDismissible onDismissClick={() => this.setState({ noTokenAlert: false })}>
-                      Your sign in expired. Please <a className="alert-link" href="/login" target="_blank" onClick={() => setTimeout(() => {this.setState({ noTokenAlert: false })}, 8000)}>log in again on a new tab</a>, then return here and try again.
+                      Your sign in expired. Please <a className="alert-link" href="/login" target="_blank" onClick={() => setTimeout(() => { this.setState({ noTokenAlert: false }) }, 8000)}>log in again on a new tab</a>, then return here and try again.
                     </Alert>}
+                  {this.state.errorAlert && <Alert icon="alert-triangle" type="danger" isDismissible onDismissClick={() => this.setState({ errorAlert: null })}>{this.state.errorAlert}</Alert>}
                   <Form className="card" onSubmit={this.handleSubmit}>
                     <Card.Body className="p-6">
                       <Card.Title className="text-center">Apply for Quality Express</Card.Title>
