@@ -39,15 +39,15 @@ class ApplyPage extends React.Component {
 
   handleSubmit = async (e) => {
     e.preventDefault();
-    if (!document.cookie.includes('application_token')) {
+    /*if (!document.cookie.includes('application_token')) {
       return this.setState({ noTokenAlert: true });
-    }
+    }*/
 
     const application = {
       token: cookies.getItem('application_token'),
       questionsAnswers: {}
     }
-
+    
     const applicationFormData = new FormData(e.target);
     for (let [question, answer] of applicationFormData.entries()) {
       application.questionsAnswers[question] = answer;
@@ -103,20 +103,20 @@ class ApplyPage extends React.Component {
                         switch (question.type) {
                           case 'text':
                             return (
-                              <Form.Group label={question.question} key={index}>
-                                <Form.Input required name={question.question} placeholder="Your answer" />
+                              <Form.Group label={question.question} key={index} isRequired={question.required}>
+                                <Form.Input required={question.required} name={question.question} placeholder="Your answer" />
                                 {question.description && <Text.Small>{question.description}</Text.Small>}
                               </Form.Group>
                             );
                           case 'boolean':
                             return (
-                              <Form.Group label={question.question} key={index}>
+                              <Form.Group label={question.question} key={index} isRequired={question.required}>
                                 <Form.Radio
                                   isInline
                                   label="Yes"
                                   name={question.question}
                                   value="Yes"
-                                  required
+                                  required={question.required}
                                 />
                                 <Form.Radio
                                   isInline
@@ -129,7 +129,7 @@ class ApplyPage extends React.Component {
                             );
                           case 'select':
                             return (
-                              <Form.Group label={question.question} key={index}>
+                              <Form.Group label={question.question} key={index} isRequired={true}>
                                 <Form.Select name={question.question}>
                                   {question.options.map(option => <option value={option} key={option}>{option}</option>)}
                                 </Form.Select>

@@ -149,14 +149,17 @@ class QuestionCard extends React.Component {
 
   handleSubmit = async (e) => {
     e.preventDefault();
-    const { question, type, description, options } = e.target;
+    const { question, type, description, options, required } = e.target;
     const editedData = {
       question: question.value,
       type: type.value,
       description: description.value
     }
-    if (options) {
+    if (options && options.value) {
       editedData.options = options.value.split(",").map(role => role.trim()).filter(Boolean);
+    }
+    if (required && required.checked) {
+      editedData.required = true;
     }
 
     try {
@@ -198,8 +201,9 @@ class QuestionCard extends React.Component {
           <Card.Header>
             <Card.Title>Question {this.props.index + 1}</Card.Title>
             <Card.Options>
+              {this.state.questionType !== "select" &&<Form.Switch label="Required" name="required" className="mr-2" value="true" onChange={this.handleChange} defaultChecked={this.props.question.required} />}
               {this.state.buttonSuccess ?
-                <Button type="submit" color="success" icon="check" size="sm" disabled>Saved successfully!</Button> :
+                <Button type="submit" color="success" icon="check" size="sm" disabled>Save</Button> :
                 <Button type="submit" color="primary" size="sm" disabled={!this.state.edited} RootComponent={this.state.edited ? "" : "a"}>Save</Button>}
               <ConfirmButton type="button" color="danger" size="sm" icon="trash-2" className="ml-1" action={(e) => { e.preventDefault(); this.props.handleDelete(this.props.index) }}>Delete</ConfirmButton>
             </Card.Options>
