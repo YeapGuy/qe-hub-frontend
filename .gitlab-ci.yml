@@ -31,7 +31,7 @@ production:
     url: https://hub.qualityexpressvtc.eu
   script:
     - npm install
-    - CI=false npm run build
+    - npm run build
     - cd build/
     - find ./ -type f -exec sed -i -e "s+http://localhost:3001+$PRODUCTION_API_URL+g" {} \;
     - lftp -c "set ftp:ssl-allow no; open -u $FTP_USERNAME,$FTP_PASSWORD $FTP_HOST; glob -a rm -r ./production/*; mirror -Rv ./ ./production --ignore-time --parallel=10"
