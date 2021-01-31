@@ -1,7 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Switch, Route, Redirect } from "react-router-dom";
 import Login from './pages/Login';
-import ApplyPage from './pages/ApplyPage';
+// import ApplyPage from './pages/ApplyPage';
 import Home from './pages/Home';
 import Jobs from './pages/Jobs';
 import Job from './pages/Job';
