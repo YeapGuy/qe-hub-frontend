@@ -51,14 +51,14 @@ class Home extends React.Component {
       return (
         <Wrapper>
           <Page.Content title="Dashboard">
-            {this.state.loading ? <Loader /> : <Text>Not enough data to create a dashboard. Go download the tracker and do jobs!</Text>/* <>
+            {this.state.loading ? <Loader /> : <>
               <Grid.Row cards>
                 <Grid.Col width={12} lg={6}>
                   <Grid.Row cards>
                     <Grid.Col width={12} lg={6}>
                       <StatsCard
                         layout={2}
-                        movement={stats.company.jobs.percentageChange}
+                        movement={stats.company.jobs.percentageChange ? stats.company.jobs.percentageChange : 100}
                         total={stats.company.jobs.history[0]}
                         label="Jobs logged today"
                         chart={
@@ -131,7 +131,7 @@ class Home extends React.Component {
                     <Grid.Col width={12} lg={6}>
                       <StatsCard
                         layout={2}
-                        movement={stats.company.distance.percentageChange}
+                        movement={stats.company.distance.percentageChange ? stats.company.distance.percentageChange : 100}
                         total={`${stats.company.distance.history[0]} km`}
                         label="Distance logged today"
                         chart={
@@ -229,9 +229,9 @@ class Home extends React.Component {
                       <ProgressCard
                         header={`Your progress to monthly required ${stats.minimumMonthlyDistance} km`}
                         content={`${stats.user.distance.thisMonth} km`}
-                        progressColor={(stats.user.distance.thisMonth / stats.minimumMonthlyDistance * 100>= 100) ? "blue" :
-                        (stats.user.distance.thisMonth / stats.minimumMonthlyDistance * 100>= 80) ? "green" :
-                        (stats.user.distance.thisMonth / stats.minimumMonthlyDistance * 100>= 60) ? "yellow" : "red"}
+                        progressColor={(stats.user.distance.thisMonth / stats.minimumMonthlyDistance * 100 >= 100) ? "blue" :
+                          (stats.user.distance.thisMonth / stats.minimumMonthlyDistance * 100 >= 80) ? "green" :
+                            (stats.user.distance.thisMonth / stats.minimumMonthlyDistance * 100 >= 60) ? "yellow" : "red"}
                         progressWidth={stats.user.distance.thisMonth / stats.minimumMonthlyDistance * 100}
                       />
                     </Grid.Col>
@@ -250,7 +250,7 @@ class Home extends React.Component {
                       </Card>
                     </Grid.Col>
                     <Grid.Col width={12} lg={6}>
-                    <Card>
+                      <Card>
                         <Card.Body className="p-3 text-center">
                           <Header className="m-0 mt-4">{"£" + stats.user.balance.toLocaleString()}</Header>
                           <Text color="muted" className=" mb-4">
@@ -343,7 +343,7 @@ class Home extends React.Component {
                   </Grid.Row>
                 </Grid.Col>
               </Grid.Row>
-            </> }*/}
+            </>}
           </Page.Content>
         </Wrapper>
       );
