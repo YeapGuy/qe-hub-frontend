@@ -79,6 +79,7 @@ class Events extends React.Component {
               plugins={[dayGridPlugin]}
               initialView="dayGridMonth"
               themeSystem="bootstrap"
+              firstDay="1"
               events={this.state.convoys.map(convoy => {
                 return {
                   id: convoy._id,
