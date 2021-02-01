@@ -73,6 +73,14 @@ class Job extends React.Component {
                   <h5>Description</h5>
                   <p>{this.state.convoy.description}</p>
                 </Grid.Col>
+                {this.state.convoy.requiredDLC && <Grid.Col width={12} md={6} lg={3}>
+                  <h5>Required DLCs</h5>
+                  <p>{this.state.convoy.requiredDLC}</p>
+                </Grid.Col>}
+                {this.state.convoy.onServer && <Grid.Col width={12} md={6} lg={3}>
+                  <h5>TruckersMP Server</h5>
+                  <p>{this.state.convoy.onServer}</p>
+                </Grid.Col>}
                 <Grid.Col width={12} md={6} lg={3}>
                   <h5>Posted at</h5>
                   <p>{getFormattedDate(new Date(this.state.convoy.postedDate))}</p>

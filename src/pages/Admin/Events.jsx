@@ -27,12 +27,14 @@ class AdminEvents extends React.Component {
 
   handleSubmit = async (e) => {
     e.preventDefault();
-    const { name, description, routeFrom, routeTo, convoyDate } = e.target;
+    const { name, description, routeFrom, routeTo, convoyDate, requiredDLC, onServer } = e.target;
     const newConvoy = {
       name: name.value,
       description: description.value,
       routeFrom: routeFrom.value,
       routeTo: routeTo.value,
+      requiredDLC: requiredDLC.value,
+      onServer: onServer.value,
       convoyDate: getDateFromFormattedDate(convoyDate.value),
       postedDate: new Date()
     }
@@ -81,6 +83,8 @@ class AdminEvents extends React.Component {
                     </Grid.Col>
                   </Grid.Row>
                 </Form.Group>
+                <Form.Input required name="requiredDLC" label="Required DLCs" placeholder="The map DLCs needed to attend this event" />
+                <Form.Input required name="onServer" label="TruckersMP Server" placeholder="The server this event is happening on" />
                 <Form.Group label="Date & Time">
                   {
                     // TODO: Add an option to input in UTC/UK Time and show what it's converted to the other one
