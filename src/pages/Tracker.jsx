@@ -99,8 +99,7 @@ class Tracker extends React.Component {
                   <p>
                     Was the tracker running while you were delivering? If not, that's why. The tracker needs to be on all the time while you're in game to log jobs.
                     That's the exact reason auto-startup with Windows is a recommended option in the installer.<br />
-                    {/* eslint-disable-next-line */}
-                    If you're sure the tracker was running while you were playing, go to the <Tag>#『📋』beta-hub</Tag> channel in Discord, and ask for help.
+                    If you're sure the tracker was running while you were playing, ask for help in the Discord.
                   </p>
                 </Card.Body>
               </Card>
