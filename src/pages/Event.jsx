@@ -69,10 +69,10 @@ class Job extends React.Component {
                   <h5>Route</h5>
                   <p>{this.state.convoy.routeFrom + " - " + this.state.convoy.routeTo}</p>
                 </Grid.Col>
-                <Grid.Col width={12} md={6} lg={3}>
+                {this.state.convoy.description && <Grid.Col width={12} md={6} lg={3}>
                   <h5>Description</h5>
                   <p>{this.state.convoy.description}</p>
-                </Grid.Col>
+                </Grid.Col>}
                 {this.state.convoy.requiredDLC && <Grid.Col width={12} md={6} lg={3}>
                   <h5>Required DLCs</h5>
                   <p>{this.state.convoy.requiredDLC}</p>

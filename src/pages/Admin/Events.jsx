@@ -30,7 +30,7 @@ class AdminEvents extends React.Component {
     const { name, description, routeFrom, routeTo, convoyDate, requiredDLC, onServer } = e.target;
     const newConvoy = {
       name: name.value,
-      description: description.value,
+      ...(description.value && { description: description.value }),
       routeFrom: routeFrom.value,
       routeTo: routeTo.value,
       requiredDLC: requiredDLC.value,
