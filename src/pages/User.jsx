@@ -60,7 +60,7 @@ class User extends React.Component {
       bio: bio.value
     }
     try {
-      const res = await fetch(`http://localhost:3001/bio`, {
+      const res = await fetch(`http://localhost:3001/users/bio`, {
         method: 'PUT',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
