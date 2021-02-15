@@ -1,5 +1,13 @@
 import React from 'react';
+import jwt_decode from "jwt-decode";
+import cookies from "cookie-reader";
 import { BrowserRouter as Router, Switch, Route, Redirect } from "react-router-dom";
+import {
+  Page,
+  Container,
+  Loader,
+  Header
+} from "tabler-react";
 import Login from './pages/Login';
 // import ApplyPage from './pages/ApplyPage';
 import Home from './pages/Home';
@@ -79,26 +87,81 @@ const App = () => {
   );
 }
 
-const PrivateRoute = ({ children, requiredPerms, ...rest }) => {
-  const isLoggedIn = userUtils.isLoggedIn();
-  return (
-    <Route
-      {...rest}
-      render={({ match, location, history }) =>
-        isLoggedIn === true ?
-          userUtils.checkPerm(requiredPerms) ? (React.cloneElement(children, { match, location, history })) : (
-            <ErrorPage err={403} />
-          ) : isLoggedIn === "maintenance" ? (<ErrorPage err={503} />) : (
-            <Redirect
-              to={{
-                pathname: "/login",
-                state: { from: location }
-              }}
-            />
-          )
+class PrivateRoute extends React.PureComponent {
+  constructor() {
+    super();
+    this.state = {
+      isLoggedIn: null
+    }
+  }
+
+  async checkAuth() {
+    if (!document.cookie.includes('access_token')) {
+      this.setState({ isLoggedIn: "refreshing" });
+      console.log("refreshing")
+      const refreshResult = await userUtils.refreshToken();
+      switch (refreshResult.status) {
+        case 503:
+          return this.setState({ isLoggedIn: "maintenance" });
+        case 401:
+        case 403:
+          return this.setState({ isLoggedIn: false });
+        default:
       }
-    />
-  );
+    }
+    if (document.cookie.includes('access_token')) {
+      try {
+        jwt_decode(cookies.getItem('access_token'));
+        this.setState({ isLoggedIn: true });
+      } catch (err) {
+        this.setState({ isLoggedIn: false });
+      }
+    } else {
+      this.setState({ isLoggedIn: false });
+    }
+  }
+
+  componentDidMount() {
+    this.checkAuth();
+  }
+
+  componentDidUpdate(prevProps, prevState) {
+    if (prevState.isLoggedIn === this.state.isLoggedIn) {
+      this.checkAuth();
+    }
+  }
+
+  render() {
+    const { children, requiredPerms, ...rest } = this.props;
+    return (
+      <Route
+        {...rest}
+        render={({ match, location, history }) => {
+          switch (this.state.isLoggedIn) {
+            case null:
+            case "refreshing":
+              console.log("refreshing")
+              return (
+                <Page className="text-center">
+                  <Container>
+                    <Loader className="mx-auto mb-6" />
+                    {this.state.isLoggedIn === "refreshing" && <Header.H4 className="text-muted font-weight-normal">Reauthenticating...</Header.H4>}
+                  </Container>
+                </Page>
+              );
+            case true:
+              return userUtils.checkPerm(requiredPerms) ? (React.cloneElement(children, { match, location, history })) : (<ErrorPage err={403} />);
+            case "maintenance":
+              return <ErrorPage err={503} />
+            case false:
+              return <Redirect to={{ pathname: "/login", state: { from: location } }} />
+            default:
+              return <ErrorPage err="this.state.isLoggedIn is an unexpected value"/>
+          }
+        }}
+      />
+    );
+  }
 }
 
 export default App;

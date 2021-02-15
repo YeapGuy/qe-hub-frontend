@@ -7,10 +7,8 @@ import {
   Button
 } from "tabler-react";
 
-import userUtils from '../services/userUtils';
-
 const Login = () => {
-  if (userUtils.isLoggedIn()) {
+  if (document.cookie.includes('access_token')) {
     return (<Redirect to="/" />);
   } else {
     return (
