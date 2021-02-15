@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink, useLocation, withRouter } from "react-router-dom";
+import { NavLink, useLocation, useHistory, withRouter } from "react-router-dom";
 import { Site, Page, AccountDropdown, Container } from "tabler-react";
 import NotificationTrayWrapper from './NotificationTrayWrapper';
 
@@ -92,7 +92,8 @@ class Wrapper extends React.Component {
 }
 
 const Header = (props) => {
-  const location = useLocation()
+  const location = useLocation();
+  const history = useHistory();
   return (
     <div className="header py-4">
       <Container>
@@ -107,7 +108,7 @@ const Header = (props) => {
               options={[
                 { icon: "user", value: "Profile", to: `/users/${userUtils.getUser().id}` },
                 /* "divider", */
-                { icon: "log-out", value: "Log out", onClick: () => { userUtils.logout(); }, to: '/login' },
+                { icon: "log-out", value: "Log out", onClick: async () => { await userUtils.logout(); history.push('/login'); } },
               ]}
             />
           </div>
