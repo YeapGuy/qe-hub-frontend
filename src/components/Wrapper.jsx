@@ -5,67 +5,6 @@ import NotificationTrayWrapper from './NotificationTrayWrapper';
 
 import userUtils from '../services/userUtils';
 
-const user = userUtils.getUser();
-const navBarItems = [
-  {
-    value: "Home",
-    to: "/",
-    icon: "home",
-    LinkComponent: withRouter(NavLink),
-    useExact: true,
-  },
-  {
-    value: "Jobs",
-    icon: "box",
-    to: "/jobs",
-    LinkComponent: withRouter(NavLink),
-    useExact: true,
-  },
-  {
-    value: "Events",
-    icon: "calendar",
-    to: "/events",
-    LinkComponent: withRouter(NavLink),
-    useExact: true,
-  },
-  {
-    value: "Tracker",
-    icon: "truck",
-    to: "/tracker",
-    LinkComponent: withRouter(NavLink),
-    useExact: true,
-  },
-]
-
-if (user.permLevel === "admin" || user.permLevel === "superadmin") {
-  navBarItems.push({
-    value: "Admin",
-    icon: "settings",
-    subItems: [
-      { value: "Admin Dashboard", icon: "bar-chart-2", to: "/admin", useExact: true, LinkComponent: withRouter(NavLink) },
-      { value: "Application Form", icon: "edit", to: "/admin/applicationform", useExact: true, LinkComponent: withRouter(NavLink) },
-      { value: "Driver Management", icon: "users", to: "/admin/users", LinkComponent: withRouter(NavLink) },
-      { value: "Event Management", icon: "calendar", to: "/admin/events", LinkComponent: withRouter(NavLink) }
-    ]
-  })
-} else if (user.permLevel === "HR") {
-  navBarItems.push({
-    value: "Admin",
-    icon: "settings",
-    subItems: [
-      { value: "Driver Management", icon: "users", to: "/admin/users", LinkComponent: withRouter(NavLink) }
-    ]
-  })
-} else if (user.permLevel === "eventM") {
-  navBarItems.push({
-    value: "Admin",
-    icon: "settings",
-    subItems: [
-      { value: "Event Management", icon: "calendar", to: "/admin/events", LinkComponent: withRouter(NavLink) }
-    ]
-  })
-}
-
 class Wrapper extends React.Component {
   constructor() {
     super();
@@ -79,6 +18,67 @@ class Wrapper extends React.Component {
   };
 
   render() {
+    const user = userUtils.getUser();
+    const navBarItems = [
+      {
+        value: "Home",
+        to: "/",
+        icon: "home",
+        LinkComponent: withRouter(NavLink),
+        useExact: true,
+      },
+      {
+        value: "Jobs",
+        icon: "box",
+        to: "/jobs",
+        LinkComponent: withRouter(NavLink),
+        useExact: true,
+      },
+      {
+        value: "Events",
+        icon: "calendar",
+        to: "/events",
+        LinkComponent: withRouter(NavLink),
+        useExact: true,
+      },
+      {
+        value: "Tracker",
+        icon: "truck",
+        to: "/tracker",
+        LinkComponent: withRouter(NavLink),
+        useExact: true,
+      },
+    ]
+    
+    if (user.permLevel === "admin" || user.permLevel === "superadmin") {
+      navBarItems.push({
+        value: "Admin",
+        icon: "settings",
+        subItems: [
+          { value: "Admin Dashboard", icon: "bar-chart-2", to: "/admin", useExact: true, LinkComponent: withRouter(NavLink) },
+          { value: "Application Form", icon: "edit", to: "/admin/applicationform", useExact: true, LinkComponent: withRouter(NavLink) },
+          { value: "Driver Management", icon: "users", to: "/admin/users", LinkComponent: withRouter(NavLink) },
+          { value: "Event Management", icon: "calendar", to: "/admin/events", LinkComponent: withRouter(NavLink) }
+        ]
+      })
+    } else if (user.permLevel === "HR") {
+      navBarItems.push({
+        value: "Admin",
+        icon: "settings",
+        subItems: [
+          { value: "Driver Management", icon: "users", to: "/admin/users", LinkComponent: withRouter(NavLink) }
+        ]
+      })
+    } else if (user.permLevel === "eventM") {
+      navBarItems.push({
+        value: "Admin",
+        icon: "settings",
+        subItems: [
+          { value: "Event Management", icon: "calendar", to: "/admin/events", LinkComponent: withRouter(NavLink) }
+        ]
+      })
+    }
+
     return (
       <Page>
         <Page.Main>
@@ -92,6 +92,7 @@ class Wrapper extends React.Component {
 }
 
 const Header = (props) => {
+  const user = userUtils.getUser();
   const location = useLocation();
   const history = useHistory();
   return (
@@ -106,7 +107,7 @@ const Header = (props) => {
               name={user.username}
               description={user.role}
               options={[
-                { icon: "user", value: "Profile", to: `/users/${userUtils.getUser().id}` },
+                { icon: "user", value: "Profile", to: `/users/${user.id}` },
                 /* "divider", */
                 { icon: "log-out", value: "Log out", onClick: async () => { await userUtils.logout(); history.push('/login'); } },
               ]}
