@@ -160,7 +160,7 @@ class AdminUsers extends React.Component {
               <Card.Title>Drivers List</Card.Title>
             </Card.Header>
             <Card.Body>
-              <ConditionalWrapper condition={this.editMode !== null} wrapper={children => <Form onSubmit={this.handleEdit}>{children}</Form>}>
+              <ConditionalWrapper condition={this.state.editMode !== null} wrapper={children => <Form onSubmit={this.handleEdit}>{children}</Form>}>
                 <Table highlightRowOnHover>
                   <Table.Header>
                     <tr>
