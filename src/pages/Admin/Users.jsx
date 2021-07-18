@@ -10,7 +10,8 @@ import {
   Alert,
   Table
 } from 'tabler-react';
-import ConfirmButton from '../../components/ConfirmButton'
+import ConfirmButton from '../../components/ConfirmButton';
+import ConditionalWrapper from '../../components/ConditionalWrapper';
 
 import userUtils from '../../services/userUtils';
 
@@ -229,7 +230,5 @@ class AdminUsers extends React.Component {
     );
   }
 }
-
-const ConditionalWrapper = ({ condition, wrapper, children }) => condition ? wrapper(children) : children;
 
 export default AdminUsers;
