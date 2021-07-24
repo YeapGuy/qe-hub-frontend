@@ -28,6 +28,18 @@ class AdminEvents extends React.Component {
   handleSubmit = async (e) => {
     e.preventDefault();
     const { name, description, routeFrom, routeTo, convoyDate, requiredDLC, onServer } = e.target;
+    const convertedDate = getDateFromFormattedDate(convoyDate.value);
+    console.log(convertedDate)
+    // Check date validity - https://stackoverflow.com/questions/1353684/detecting-an-invalid-date-date-instance-in-javascript
+    if (!(convertedDate instanceof Date && !isNaN(convertedDate))) {
+      convoyDate.setCustomValidity("Please enter a valid date.");
+      convoyDate.reportValidity();
+      convoyDate.setCustomValidity('');
+      return;
+    } else {
+      convoyDate.setCustomValidity('');
+      convoyDate.reportValidity();
+    }
     const newConvoy = {
       name: name.value,
       ...(description.value && { description: description.value }),
@@ -35,7 +47,7 @@ class AdminEvents extends React.Component {
       routeTo: routeTo.value,
       requiredDLC: requiredDLC.value,
       onServer: onServer.value,
-      convoyDate: getDateFromFormattedDate(convoyDate.value),
+      convoyDate: convertedDate,
       postedDate: new Date()
     }
     try {
