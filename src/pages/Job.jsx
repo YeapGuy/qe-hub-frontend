@@ -60,19 +60,19 @@ class Job extends React.Component {
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
                   <h5>Cargo</h5>
-                  <p>{this.state.job.load}</p>
+                  <p>{this.state.job.load.name}</p>
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
                   <h5>Weight</h5>
-                  <p>{(this.state.job.weight / 1000).toFixed(1) + " tonnes"}</p>
+                  <p>{(this.state.job.load.weight / 1000).toFixed(1) + " tonnes"}</p>
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
                   <h5>Source</h5>
-                  <p>{this.state.job.source_city + " - " + this.state.job.source_company}</p>
+                  <p>{this.state.job.source.city + " - " + this.state.job.source.company}</p>
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
                   <h5>Destination</h5>
-                  <p>{this.state.job.destination_city + " - " + this.state.job.destination_company}</p>
+                  <p>{this.state.job.destination.city + " - " + this.state.job.destination.company}</p>
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
                   <h5>Distance</h5>
@@ -80,7 +80,7 @@ class Job extends React.Component {
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
                   <h5>Damage</h5>
-                  <p>{this.state.job.truckDamage ? ((this.state.job.truckDamage + this.state.job.trailerDamage + this.state.job.cargoDamage).toFixed(1) + "%") : (this.state.job.damage + "%")}</p>
+                  <p>{(this.state.job.damage.truck + this.state.job.damage.trailer + this.state.job.damage.cargo).toFixed(1) + "%"}</p>
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
                   <h5>Market</h5>
