@@ -91,8 +91,14 @@ class PrivateRoute extends React.PureComponent {
   constructor() {
     super();
     this.state = {
-      isLoggedIn: null
+      isLoggedIn: null,
+      childrenError: null
     }
+  }
+
+  static getDerivedStateFromError(error) {
+    // Principle for this taken from https://reactjs.org/docs/error-boundaries.html
+    return { childrenError: error.toString() };
   }
 
   async checkAuth() {
@@ -137,6 +143,10 @@ class PrivateRoute extends React.PureComponent {
   }
 
   render() {
+    if (this.state.childrenError) {
+      return <ErrorPage err={this.state.childrenError} />
+    }
+
     const { children, requiredPerms, ...rest } = this.props;
     return (
       <Route
