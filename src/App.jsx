@@ -99,14 +99,19 @@ class PrivateRoute extends React.PureComponent {
     if (!document.cookie.includes('access_token')) {
       this.setState({ isLoggedIn: "refreshing" });
       console.log("refreshing")
-      const refreshResult = await userUtils.refreshToken();
-      switch (refreshResult.status) {
-        case 503:
-          return this.setState({ isLoggedIn: "maintenance" });
-        case 401:
-        case 403:
-          return this.setState({ isLoggedIn: false });
-        default:
+      try {
+        const refreshResult = await userUtils.refreshToken();
+        switch (refreshResult.status) {
+          case 503:
+            return this.setState({ isLoggedIn: "maintenance" });
+          case 401:
+          case 403:
+            return this.setState({ isLoggedIn: false });
+          default:
+        }
+      } catch (err) {
+        console.log("network error")
+        return this.setState({ isLoggedIn: "maintenance" });
       }
     }
     if (document.cookie.includes('access_token')) {
