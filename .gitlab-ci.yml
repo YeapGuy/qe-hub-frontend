@@ -9,7 +9,6 @@ stages:
   - production
 
 staging:
-  type: deploy
   stage: staging
   environment:
     name: staging
@@ -24,7 +23,6 @@ staging:
     - staging
 
 production:
-  type: deploy
   stage: production
   environment:
     name: production
