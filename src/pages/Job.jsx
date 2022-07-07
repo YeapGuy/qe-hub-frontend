@@ -58,7 +58,7 @@ class Job extends React.Component {
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
                   <h5>Job Finished At</h5>
-                  <p>{getFormattedDate(new Date(this.state.job.jobPosted))} (your local time)</p>
+                  <p>{getFormattedDate(new Date(this.state.job.postedAt))} (your local time)</p>
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
                   <h5>Income</h5>
