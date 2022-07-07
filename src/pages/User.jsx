@@ -8,6 +8,7 @@ import {
   Page,
   Container,
   Card,
+  ProgressCard,
   Stamp,
   Header,
   Form,
@@ -107,7 +108,7 @@ class User extends React.Component {
                             <Header size={4} className="m-0">
                               Driver Tier
                             </Header>
-                            <Text.Small muted>{`${this.state.userData.totalDistance} km travelled`}</Text.Small>
+                            <Text.Small muted>{`${this.state.userData.distance.total} km travelled`}</Text.Small>
                           </div>
                         </div>
                       </Card>}
@@ -126,6 +127,25 @@ class User extends React.Component {
                               </Form.Footer>
                             </Form>
                           </Card.Body>
+                        </Card>}
+                      {userUtils.checkPerm(["HR", "admin", "superadmin"]) &&
+                        <Card>
+                          <Card.Header>
+                            <Card.Title>Administrative Information</Card.Title>
+                          </Card.Header>
+                          <Card.Body>
+                          <ProgressCard
+                            header={`Progress to monthly required ${this.state.userData.distance.monthlyMinimum} km`}
+                            content={`${this.state.userData.distance.thisMonth} km`}
+                            progressColor={(this.state.userData.distance.thisMonth / this.state.userData.distance.monthlyMinimum * 100 >= 100) ? "blue" :
+                              (this.state.userData.distance.thisMonth / this.state.userData.distance.monthlyMinimum * 100 >= 80) ? "green" :
+                              (this.state.userData.distance.thisMonth / this.state.userData.distance.monthlyMinimum * 100 >= 60) ? "yellow" : "red"}
+                            progressWidth={this.state.userData.distance.thisMonth / this.state.userData.distance.monthlyMinimum * 100}
+                          />
+                          </Card.Body>
+                          <Card.Footer>
+                            This is only visible to HR staff & Management.
+                          </Card.Footer>
                         </Card>}
                     </Grid.Col>
                     <Grid.Col lg={8}>
