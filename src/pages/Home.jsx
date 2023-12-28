@@ -229,9 +229,9 @@ class Home extends React.Component {
                       <ProgressCard
                         header={`Your progress to monthly required ${stats.minimumMonthlyDistance} km`}
                         content={`${stats.user.distance.thisMonth} km`}
-                        progressColor={(stats.user.distance.thisMonth / stats.minimumMonthlyDistance * 100 >= 100) ? "blue" :
-                          (stats.user.distance.thisMonth / stats.minimumMonthlyDistance * 100 >= 80) ? "green" :
-                            (stats.user.distance.thisMonth / stats.minimumMonthlyDistance * 100 >= 60) ? "yellow" : "red"}
+                        progressColor={(stats.user.distance.thisMonth / stats.minimumMonthlyDistance * 100 >= 100) ? "green" :
+                          (stats.user.distance.thisMonth / stats.minimumMonthlyDistance * 100 >= 80) ? "yellow" :
+                            (stats.user.distance.thisMonth / stats.minimumMonthlyDistance * 100 >= 60) ? "orange" : "red"}
                         progressWidth={stats.user.distance.thisMonth / stats.minimumMonthlyDistance * 100}
                       />
                     </Grid.Col>

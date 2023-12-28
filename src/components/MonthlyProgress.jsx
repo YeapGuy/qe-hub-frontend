@@ -117,17 +117,17 @@ class MonthlyProgress extends React.Component {
                   this.state.userData.distance.monthlyMinimum) *
                   100 >=
                 100
-                  ? "blue"
-                  : (this.state.userData.distance.thisMonth /
-                      this.state.userData.distance.monthlyMinimum) *
-                      100 >=
-                    80
                   ? "green"
                   : (this.state.userData.distance.thisMonth /
                       this.state.userData.distance.monthlyMinimum) *
                       100 >=
-                    60
+                    80
                   ? "yellow"
+                  : (this.state.userData.distance.thisMonth /
+                      this.state.userData.distance.monthlyMinimum) *
+                      100 >=
+                    60
+                  ? "orange"
                   : "red"
               }
               progressWidth={
