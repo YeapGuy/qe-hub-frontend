@@ -108,6 +108,7 @@ const Header = (props) => {
               description={user.role}
               options={[
                 { icon: "user", value: "Profile", to: `/users/${user.id}` },
+                { icon: "moon", value: "Dark mode (extension)", to: `https://darkreader.org/` },
                 /* "divider", */
                 { icon: "log-out", value: "Log out", onClick: async () => { await userUtils.logout(); history.push('/login'); } },
               ]}
