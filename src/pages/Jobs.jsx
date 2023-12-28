@@ -4,12 +4,14 @@ import { Link } from 'react-router-dom';
 import {
   Page,
   Table,
-  Button
+  Button,
+  Dimmer
 } from 'tabler-react';
 import Wrapper from '../components/Wrapper';
 import ConfirmButton from '../components/ConfirmButton';
 
 import userUtils from '../services/userUtils';
+import ConditionalWrapper from '../components/ConditionalWrapper';
 
 class Jobs extends React.Component {
   constructor() {
@@ -39,13 +41,16 @@ class Jobs extends React.Component {
   }
 
   fetchJobs = () => {
-    fetch(`http://localhost:3001/jobs`, { credentials: 'include' })
-      .then(res => res.json())
-      .then(fetched => this.setState({ jobs: fetched }))
-      .catch(err => {
-        console.error(err);
-        this.setState({ error: err.toString() });
-      });
+    setTimeout(() => {
+      
+      fetch(`http://localhost:3001/jobs`, { credentials: 'include' })
+        .then(res => res.json())
+        .then(fetched => this.setState({ jobs: fetched, loading: false }))
+        .catch(err => {
+          console.error(err);
+          this.setState({ error: err.toString() });
+        });
+    }, 5000);
   }
 
   componentDidMount() {
@@ -56,6 +61,7 @@ class Jobs extends React.Component {
     return (
       <Wrapper>
         <Page.Content title="Jobs List">
+        <ConditionalWrapper condition={this.state.loading === true} wrapper={children => <Dimmer active loader>{children}</Dimmer>}>
           <Table
             highlightRowOnHover
           >
@@ -83,6 +89,7 @@ class Jobs extends React.Component {
               }
             </Table.Body>
           </Table>
+          </ConditionalWrapper>
         </Page.Content>
       </Wrapper>
     )
