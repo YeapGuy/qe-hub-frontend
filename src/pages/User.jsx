@@ -78,6 +78,25 @@ class User extends React.Component {
     }
   }
 
+  onJobRemove = async (jobID) => {
+    try {
+      const res = await fetch(`http://localhost:3001/jobs/${jobID}`, {
+        method: 'DELETE',
+        credentials: 'include'
+      });
+      if (res.status !== 200) {
+        this.setState({ error: res.status });
+      } else {
+        const newUserData = this.state.userData;
+        newUserData.jobs = newUserData.jobs.filter(job => job._id !== jobID);
+        this.setState({ userData: newUserData })
+      }
+    } catch (err) {
+      console.error(err);
+      this.setState({ error: err.toString() });
+    }
+  }
+
   render() {
     if (this.state.error) {
       return <ErrorPage err={this.state.error} />
