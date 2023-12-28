@@ -120,17 +120,6 @@ class User extends React.Component {
                           {this.state.userData.bio && <p className="mt-2">{this.state.userData.bio}</p>}
                         </Card.Body>
                       </Card>
-                      {this.state.userData.tier && <Card className="p-3">
-                        <div className="d-flex align-items-center">
-                          <Stamp className="mr-3" color="primary">{this.state.userData.tier}</Stamp>
-                          <div>
-                            <Header size={4} className="m-0">
-                              Driver Tier
-                            </Header>
-                            <Text.Small muted>{`${this.state.userData.distance.total} km travelled`}</Text.Small>
-                          </div>
-                        </div>
-                      </Card>}
                       {this.props.match.params.id === user.id &&
                         <Card>
                           <Card.Header>
@@ -147,6 +136,17 @@ class User extends React.Component {
                             </Form>
                           </Card.Body>
                         </Card>}
+                      {this.state.userData.tier && <Card className="p-3">
+                        <div className="d-flex align-items-center">
+                          <Stamp className="mr-3" color="primary">{this.state.userData.tier}</Stamp>
+                          <div>
+                            <Header size={4} className="m-0">
+                              Driver Tier
+                            </Header>
+                            <Text.Small muted>{`${this.state.userData.distance.total} km travelled`}</Text.Small>
+                          </div>
+                        </div>
+                      </Card>}
                       {userUtils.checkPerm(["HR", "admin", "superadmin"]) && <MonthlyProgress userData={this.state.userData} driverID={this.props.match.params.id} />}
                     </Grid.Col>
                     <Grid.Col lg={8}>
