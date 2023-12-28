@@ -21,7 +21,7 @@ class ConfirmButton extends React.Component {
   }
   render() {
     return (
-    <Button onClick={this.onPress} {...this.props} >{this.state.clicks === 1 ? "Are you sure?" : null}</Button>
+    <Button onClick={this.onPress} {...this.props} >{this.state.clicks === 1 ? "Are you sure?" : this.props.children}</Button>
     );
   }
 }
