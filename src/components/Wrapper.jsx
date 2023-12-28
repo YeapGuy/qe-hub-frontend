@@ -53,9 +53,9 @@ class Wrapper extends React.Component {
     if (user.permLevel === "admin" || user.permLevel === "superadmin") {
       navBarItems.push({
         value: "Admin",
-        icon: "settings",
+        icon: "sliders",
         subItems: [
-          { value: "Admin Dashboard", icon: "bar-chart-2", to: "/admin", useExact: true, LinkComponent: withRouter(NavLink) },
+          { value: "Settings", icon: "settings", to: "/admin", useExact: true, LinkComponent: withRouter(NavLink) },
           { value: "Application Form", icon: "edit", to: "/admin/applicationform", useExact: true, LinkComponent: withRouter(NavLink) },
           { value: "Driver Management", icon: "users", to: "/admin/users", LinkComponent: withRouter(NavLink) },
           { value: "Event Management", icon: "calendar", to: "/admin/events", LinkComponent: withRouter(NavLink) }
