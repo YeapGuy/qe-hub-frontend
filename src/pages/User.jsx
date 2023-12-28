@@ -8,7 +8,6 @@ import {
   Page,
   Container,
   Card,
-  ProgressCard,
   Stamp,
   Header,
   Form,
@@ -22,6 +21,7 @@ import {
 import ErrorPage from './ErrorPage';
 
 import userUtils from "../services/userUtils";
+import MonthlyProgress from '../components/MonthlyProgress';
 const user = userUtils.getUser();
 
 class User extends React.Component {
@@ -128,25 +128,7 @@ class User extends React.Component {
                             </Form>
                           </Card.Body>
                         </Card>}
-                      {userUtils.checkPerm(["HR", "admin", "superadmin"]) &&
-                        <Card>
-                          <Card.Header>
-                            <Card.Title>Administrative Information</Card.Title>
-                          </Card.Header>
-                          <Card.Body>
-                          <ProgressCard
-                            header={`Progress to monthly required ${this.state.userData.distance.monthlyMinimum} km`}
-                            content={`${this.state.userData.distance.thisMonth} km`}
-                            progressColor={(this.state.userData.distance.thisMonth / this.state.userData.distance.monthlyMinimum * 100 >= 100) ? "blue" :
-                              (this.state.userData.distance.thisMonth / this.state.userData.distance.monthlyMinimum * 100 >= 80) ? "green" :
-                              (this.state.userData.distance.thisMonth / this.state.userData.distance.monthlyMinimum * 100 >= 60) ? "yellow" : "red"}
-                            progressWidth={this.state.userData.distance.thisMonth / this.state.userData.distance.monthlyMinimum * 100}
-                          />
-                          </Card.Body>
-                          <Card.Footer>
-                            This is only visible to HR staff & Management.
-                          </Card.Footer>
-                        </Card>}
+                      {userUtils.checkPerm(["HR", "admin", "superadmin"]) && <MonthlyProgress userData={this.state.userData} driverID={this.props.match.params.id} />}
                     </Grid.Col>
                     <Grid.Col lg={8}>
                       <Card className="mt-7">
