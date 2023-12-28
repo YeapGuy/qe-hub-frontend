@@ -72,7 +72,7 @@ class Jobs extends React.Component {
           color='primary'
           size="sm"
         >
-          {page}
+          Page {page} of {totalPages}
         </Button>
       );
     } else {
