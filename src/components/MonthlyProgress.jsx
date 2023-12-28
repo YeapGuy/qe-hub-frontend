@@ -138,9 +138,30 @@ class MonthlyProgress extends React.Component {
             />
             <ProgressCard
               header={`Average damage`}
-              content={`WIP`}
-              progressColor={"orange"}
-              progressWidth={50}
+              content={`${this.state.userData.damage.thisMonth}%`}
+              progressColor={
+                (this.state.userData.damage.thisMonth /
+                  this.state.userData.damage.monthlyMaximum) *
+                  100 >=
+                200
+                  ? "red"
+                  : (this.state.userData.damage.thisMonth /
+                      this.state.userData.damage.monthlyMaximum) *
+                      100 >=
+                    125
+                  ? "orange"
+                  : (this.state.userData.damage.thisMonth /
+                      this.state.userData.damage.monthlyMaximum) *
+                      100 >=
+                    100
+                  ? "yellow"
+                  : "green"
+              }
+              progressWidth={
+                (this.state.userData.damage.thisMonth /
+                  this.state.userData.damage.monthlyMaximum) *
+                100
+              }
             />
           </ConditionalWrapper>
         </Card.Body>
