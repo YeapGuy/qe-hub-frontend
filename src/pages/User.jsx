@@ -132,7 +132,6 @@ class User extends React.Component {
                         <Card.Body className="text-center">
                           <img className="card-profile-img" alt="Avatar" src={`https://cdn.discordapp.com/avatars/${this.state.userData.discordID}/${this.state.userData.avatarHash}.png?size=256`} />
                           <h3 className="mb-0">{this.state.userData.username}</h3>
-                          <Text.Small className="mb-2 d-block">{`#${this.state.userData.discriminator}`}</Text.Small>
                           {this.state.userData.roles.length > 0 && <Tag.List>
                             {this.state.userData.roles.map(role => (<Tag round>{role}</Tag>))}
                           </Tag.List>}
