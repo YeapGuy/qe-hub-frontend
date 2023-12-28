@@ -97,6 +97,25 @@ class User extends React.Component {
     }
   }
 
+  wipeWallet = async () => {
+    try {
+      const res = await fetch(`http://localhost:3001/users/${this.props.match.params.id}/wallet`, {
+        method: 'DELETE',
+        credentials: 'include'
+      });
+      if (res.status !== 200) {
+        this.setState({ error: res.status });
+      } else {
+        const newUserData = this.state.userData;
+        newUserData.wallet.balance = 0;
+        this.setState({ userData: newUserData })
+      }
+    } catch (err) {
+      console.error(err);
+      this.setState({ error: err.toString() });
+    }
+  }
+
   render() {
     if (this.state.error) {
       return <ErrorPage err={this.state.error} />
@@ -147,6 +166,24 @@ class User extends React.Component {
                           </div>
                         </div>
                       </Card>}
+                      {userUtils.checkPerm(["HR", "admin", "superadmin"]) &&
+                        <Card>
+                          <Card.Header>
+                            <Card.Title>Wallet</Card.Title>
+                          </Card.Header>
+                          <Card.Alert color="warning">
+                            This is only visible to HR staff & Management.
+                          </Card.Alert>
+                          <Card.Body className="p-3 text-center">
+                            <Header className="m-0 mt-4">{"£" + this.state.userData.wallet.balance.toLocaleString()}</Header>
+                            <Text color="muted" className=" mb-4">
+                              in wallet
+                            </Text>
+                            <ConfirmButton color="danger" icon="rotate-ccw" block action={this.wipeWallet}>
+                              Wipe Wallet
+                            </ConfirmButton>
+                          </Card.Body>
+                        </Card>}
                       {userUtils.checkPerm(["HR", "admin", "superadmin"]) && <MonthlyProgress userData={this.state.userData} driverID={this.props.match.params.id} />}
                     </Grid.Col>
                     <Grid.Col lg={8}>
