@@ -187,7 +187,7 @@ class Jobs extends React.Component {
           title="Jobs List"
           options={
             <Button.List>
-              {this.renderPaginationButtons(true)}
+              {this.renderPaginationButtons(window.innerWidth < 768 ? true : false)}
             </Button.List>
           }
         >
