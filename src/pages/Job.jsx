@@ -12,6 +12,9 @@ import {
   Button
 } from 'tabler-react';
 import ErrorPage from './ErrorPage';
+import ConfirmButton from '../components/ConfirmButton';
+
+import userUtils from '../services/userUtils';
 
 class Job extends React.Component {
   constructor() {
@@ -40,6 +43,25 @@ class Job extends React.Component {
     }
   }
 
+  onJobRemove = async () => {
+    const { match: { params } } = this.props;
+
+    try {
+      const res = await fetch(`http://localhost:3001/jobs/${params.id}`, {
+        method: 'DELETE',
+        credentials: 'include'
+      });
+      if (res.status !== 200) {
+        this.setState({ error: `Error ${res.status}: ${res.statusText}` });
+      } else {
+        this.props.history.goBack()
+      }
+    } catch (err) {
+      console.error(err);
+      this.setState({ error: err.toString() });
+    }
+  }
+
 
   render() {
     if (this.state.error) {
@@ -49,7 +71,12 @@ class Job extends React.Component {
         <Wrapper>
           <Page.Content
             title={`Job ${this.state.job._id}`}
-            options={<Button pill color="primary" icon="chevron-left" onClick={() => this.props.history.goBack()}>Back</Button>}
+            options={
+              <>
+                <Button pill color="primary" icon="chevron-left" onClick={() => this.props.history.goBack()}>Back</Button>
+                {userUtils.checkPerm(["admin", "superadmin"]) && <ConfirmButton pill color="danger" icon="trash-2" className="ml-1" action={() => this.onJobRemove()}>Delete</ConfirmButton>}
+              </>
+            }
           >
             {this.state.loading ? <Loader /> :
               <Grid.Row>
