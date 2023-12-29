@@ -153,7 +153,7 @@ class Admin extends React.Component {
                   <Card.Body>
                     {Object.entries(this.state.data.globalSettings).map(
                       ([key, value]) => (
-                        <Form onSubmit={this.handleSubmit}>
+                        <Form onSubmit={this.handleSubmit} key={key}>
                           <Form.Label>{key}</Form.Label>
                           <Form.InputGroup
                             append={<Button color="primary">Update</Button>}
