@@ -9,7 +9,8 @@ import {
   Page,
   Grid,
   Loader,
-  Button
+  Button,
+  Badge
 } from 'tabler-react';
 import ErrorPage from './ErrorPage';
 import ConfirmButton from '../components/ConfirmButton';
@@ -77,6 +78,7 @@ class Job extends React.Component {
                 {userUtils.checkPerm(["admin", "superadmin"]) && <ConfirmButton pill color="danger" icon="trash-2" className="ml-1" action={() => this.onJobRemove()}>Delete</ConfirmButton>}
               </>
             }
+            subTitle={(userUtils.checkPerm(["admin", "superadmin"]) && this.state.job.flagged) ? <Badge color="danger" className="p-2 mt-1">🚩 SUSPICIOUS JOB, MIGHT BE CHEATED</Badge> : null}
           >
             {this.state.loading ? <Loader /> :
               <Grid.Row>
