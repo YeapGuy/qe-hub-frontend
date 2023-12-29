@@ -91,10 +91,8 @@ class Tracker extends React.Component {
                   <h5 className="mt-3">• I see no status.</h5>
                   <p>
                     Firstly, is the game running? The Quality Express VTC status will only display while you're in-game.
-                    Secondly, make sure you have Game Activity enabled in Discord as seen below; and that Euro Truck Simulator 2 (or American Truck Simulator) is listed in the game list there.<br />
-                    If ETS2/ATS isn't listed, you can add it by clicking "Add it!" (highlighted blue in the screenshot below).<br />
+                    Also make sure you have <i>"Display current activity as a status message"</i> enabled in Discord <i>Activity Privacy</i> settings.
                   </p>
-                  <img src="https://i.yeapguy.gq/24-10-20_14-47.png" width="800" alt="Discord explanation screenshot" /><br />
                   <h4 className="mt-4">Why are my jobs not being logged?</h4>
                   <p>
                     Was the tracker running while you were delivering? If not, that's why. The tracker needs to be on all the time while you're in game to log jobs.
