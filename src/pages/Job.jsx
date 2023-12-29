@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 import getFormattedDate from '../utils/getFormattedDate';
 
@@ -47,57 +48,62 @@ class Job extends React.Component {
       return (
         <Wrapper>
           <Page.Content
-            title="Job Details"
+            title={`Job ${this.state.job._id}`}
             options={<Button pill color="primary" icon="chevron-left" onClick={() => this.props.history.goBack()}>Back</Button>}
           >
             {this.state.loading ? <Loader /> :
               <Grid.Row>
                 <Grid.Col width={12} md={6} lg={3}>
-                  <h5>Job ID</h5>
-                  <p>{this.state.job._id}</p>
+                  <h5>👤 Delivered by</h5>
+                  <p>{this.state.job.driver.length > 0 ? <Link to={"/users/" + this.state.job.driver[0]._id}>{this.state.job.driver[0].username}</Link> : "Ghost 👻"}</p>
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
-                  <h5>Job Finished At</h5>
+                  <h5>🕒 Job Finished At</h5>
                   <p>{getFormattedDate(new Date(this.state.job.postedAt))} (your local time)</p>
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
-                  <h5>Income</h5>
+                  <h5>💷 Income</h5>
                   <p>{"£" + this.state.job.income}</p>
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
-                  <h5>Cargo</h5>
+                  <h5>📦 Cargo</h5>
                   <p>{this.state.job.load.name}</p>
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
-                  <h5>Weight</h5>
+                  <h5>⚖️ Weight</h5>
                   <p>{(this.state.job.load.weight / 1000).toFixed(1) + " tonnes"}</p>
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
-                  <h5>Source</h5>
+                  <h5>🗺 From</h5>
                   <p>{this.state.job.source.city + " - " + this.state.job.source.company}</p>
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
-                  <h5>Destination</h5>
+                  <h5>👉 To</h5>
                   <p>{this.state.job.destination.city + " - " + this.state.job.destination.company}</p>
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
-                  <h5>Distance</h5>
+                  <h5>↔ Distance</h5>
                   <p>{this.state.job.distance + " km"}</p>
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
-                  <h5>Damage</h5>
-                  <p>{(this.state.job.damage.truck + this.state.job.damage.trailer + this.state.job.damage.cargo).toFixed(1) + "%"}</p>
+                  <h5>🔥 Damage</h5>
+                  <p>
+                    {`Truck: ${this.state.job.damage.truck.toFixed(1)}%`}<br/>
+                    {`Trailer: ${this.state.job.damage.trailer.toFixed(1)}%`}<br/>
+                    {`Cargo: ${this.state.job.damage.cargo.toFixed(1)}%\n`}<br/>
+                    <strong>{`Total: ${(this.state.job.damage.truck + this.state.job.damage.trailer + this.state.job.damage.cargo).toFixed(1)}%`}</strong>
+                  </p>
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
-                  <h5>Market</h5>
+                  <h5>🌐 Market</h5>
                   <p>{this.state.job.market}</p>
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
-                  <h5>Game</h5>
+                  <h5>🎮 Game</h5>
                   <p>{this.state.job.game.toUpperCase()}</p>
                 </Grid.Col>
                 <Grid.Col width={12} md={6} lg={3}>
-                  <h5>Multiplayer Delivery</h5>
+                  <h5>🚛 Multiplayer Delivery</h5>
                   <p>{this.state.job.isMultiplayer === true ? "Yes" : "No"}</p>
                 </Grid.Col>
               </Grid.Row>
