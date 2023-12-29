@@ -22,6 +22,7 @@ import ErrorPage from './ErrorPage';
 
 import userUtils from "../services/userUtils";
 import MonthlyProgress from '../components/MonthlyProgress';
+import getFormattedDate from '../utils/getFormattedDate';
 const user = userUtils.getUser();
 
 class User extends React.Component {
@@ -198,6 +199,7 @@ class User extends React.Component {
                           >
                             <Table.Header>
                               <tr>
+                                {window.innerWidth < 1280 ? null : <Table.ColHeader>Finished At</Table.ColHeader>}
                                 <Table.ColHeader>Distance</Table.ColHeader>
                                 <Table.ColHeader>Income</Table.ColHeader>
                                 <Table.ColHeader>Action</Table.ColHeader>
@@ -207,11 +209,12 @@ class User extends React.Component {
                               {
                                 this.state.userData.jobs.map(job => {
                                   return <Table.Row key={job._id}>
+                                    {window.innerWidth < 1280 ? null : <Table.Col>{getFormattedDate(new Date(job.postedAt))}</Table.Col>}
                                     <Table.Col>{job.distance + " km"}</Table.Col>
                                     <Table.Col>{"£" + job.income}</Table.Col>
                                     <Table.Col>
-                                      <Link to={`/jobs/${job._id}`}><Button color="primary" size="sm">View</Button></Link>
-                                      {userUtils.checkPerm(["admin", "superadmin"]) && <ConfirmButton color="danger" size="sm" icon="trash-2" className="ml-1" action={() => this.onJobRemove(job._id)} />}
+                                      <Link to={`/jobs/${job._id}`}><Button color="primary" size="sm" className="mb-1">View</Button></Link>
+                                      {userUtils.checkPerm(["admin", "superadmin"]) && <ConfirmButton color="danger" size="sm" icon="trash-2" className="ml-1 mb-1" action={() => this.onJobRemove(job._id)} />}
                                     </Table.Col>
                                   </Table.Row>
                                 })
