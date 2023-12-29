@@ -1,4 +1,4 @@
-const getFormattedDate = (d) => {
+const getFormattedDate = (d = new Date()) => {
   // Check date validity - https://stackoverflow.com/questions/1353684/detecting-an-invalid-date-date-instance-in-javascript
   if (!(d instanceof Date && !isNaN(d))) {
     return "Error: Invalid date";
