@@ -16,7 +16,8 @@ import {
   Tag,
   Grid,
   Loader,
-  Button
+  Button,
+  Tooltip
 } from 'tabler-react';
 import ErrorPage from './ErrorPage';
 
@@ -166,7 +167,26 @@ class User extends React.Component {
                           </div>
                         </div>
                       </Card>}
-                      {userUtils.checkPerm(["HR", "admin", "superadmin"]) &&
+                      {userUtils.checkPerm(["HR", "admin", "superadmin"]) && <>
+                        <Card>
+                          <Card.Header>
+                            <Card.Title>Added to Hub on</Card.Title>
+                          </Card.Header>
+                          <Card.Alert color="warning">
+                              This is only visible to HR staff & Management.
+                          </Card.Alert>
+                          <Card.Body>
+                            <Text className="text-center">{
+                              this.state.userData.creationDate ?
+                              getFormattedDate(new Date(this.state.userData.creationDate))
+                              : <Tooltip content="This user was added before this feature was implemented (18th January 2024)">
+                                  <p style={{textDecoration: "underline #000 dotted", cursor: "help"}}>
+                                    Unknown
+                                  </p>
+                                </Tooltip>
+                            }</Text>
+                          </Card.Body>
+                        </Card>
                         <Card>
                           <Card.Header>
                             <Card.Title>Wallet</Card.Title>
@@ -183,8 +203,9 @@ class User extends React.Component {
                               Wipe Wallet
                             </ConfirmButton>
                           </Card.Body>
-                        </Card>}
-                      {userUtils.checkPerm(["HR", "admin", "superadmin"]) && <MonthlyProgress userData={this.state.userData} driverID={this.props.match.params.id} />}
+                        </Card>
+                        <MonthlyProgress userData={this.state.userData} driverID={this.props.match.params.id} />
+                      </>}
                     </Grid.Col>
                     <Grid.Col lg={8}>
                       <Card className="mt-7">
